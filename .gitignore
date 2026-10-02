@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Production / Build
+dist/
+build/
+
+# Environment variables (secrets, DB keys)
+.env
+.env.*
+!.env.example
+!example.env
+
+# Logs & temp files
+*.log
+.DS_Store
+*.tmp

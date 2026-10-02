@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+  --color-pink-800: #9d174d;
+  --color-pink-900: #831843;
+
+  --font-sans: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', sans-serif;
+
+  --color-brand: #d63384;
+  --color-brand-light: #f9a8d4;
+  --color-blush: #fff5f8;
+  --color-blush-mid: #fce7f3;
+  --color-surface: #ffffff;
+  --color-text: #1a1127;
+  --color-text-muted: #6b6680;
+  --color-border: #f0d6e8;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-amber: #f59e0b;
+  --color-green: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fff5f8;
+  color: #1a1127;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #d63384; }
+
+/* Admin sidebar */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #6b6680;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sidebar-link:hover {
+  background: #fce7f3;
+  color: #d63384;
+}
+.sidebar-link.active {
+  background: linear-gradient(135deg, #d63384, #ec4899);
+  color: #fff;
+  box-shadow: 0 4px 12px #d6338440;
+}
+
+/* Transitions */
+.page-enter {
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Phase 2 banner */
+.phase2-banner {
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  color: white;
+  text-align: center;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+input, textarea, select {
+  font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+}

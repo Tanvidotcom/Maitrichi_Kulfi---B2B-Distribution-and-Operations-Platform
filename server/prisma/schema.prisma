@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  MANAGER
+  ADMIN
+  FRANCHISE
+}
+
+enum AccountType {
+  DISTRIBUTOR
+  RETAILER
+}
+
+enum AccountStatus {
+  PENDING
+  APPROVED
+  DISABLED
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String        @unique
+  email        String?
+  passwordHash String
+  role         Role          @default(USER)
+  business     String?
+  city         String?
+  type         AccountType?
+  status       AccountStatus @default(PENDING)
+  gst          String?
+  createdAt    DateTime      @default(now())
+  inquiries    Inquiry[]
+}
+
+model Product {
+  id            Int           @id @default(autoincrement())
+  slug          String        @unique
+  name          String
+  nameMr        String
+  category      String
+  flavour       String
+  weight        String
+  price         Int
+  description   String
+  descriptionMr String
+  img           String
+  badge         String?
+  active        Boolean       @default(true)
+  stock         Stock?
+  items         InquiryItem[]
+}
+
+model Stock {
+  id        Int     @id @default(autoincrement())
+  productId Int     @unique
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Int     @default(0)
+  minQty    Int     @default(0)
+  unit      String  @default("pcs")
+}
+
+model Review {
+  id     Int    @id @default(autoincrement())
+  name   String
+  city   String
+  text   String
+  rating Int
+}
+
+model Inquiry {
+  id        Int           @id @default(autoincrement())
+  userId    Int?
+  user      User?         @relation(fields: [userId], references: [id])
+  name      String
+  phone     String
+  city      String
+  message   String        @default("")
+  type      String        @default("Retailer")
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  items     InquiryItem[]
+}
+
+model InquiryItem {
+  id        Int     @id @default(autoincrement())
+  inquiryId Int
+  inquiry   Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
+  qty       Int
+  price     Int
+}
