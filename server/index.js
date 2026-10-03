@@ -7,6 +7,8 @@ import { prisma } from './lib/prisma.js'
 import { loadUser } from './middleware/auth.js'
 import authRoutes from './routes/auth.js'
 import productRoutes from './routes/products.js'
+import inquiryRoutes from './routes/inquiries.js'
+import reviewRoutes from './routes/reviews.js'
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is missing. Add it to server/.env (see example.env).')
@@ -23,6 +25,8 @@ app.get('/api/health', async (_req, res) => {
 })
 app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
+app.use('/api/inquiries', inquiryRoutes)
+app.use('/api/reviews', reviewRoutes)
 
 // Unknown /api routes -> JSON 404
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }))

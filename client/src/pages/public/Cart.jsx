@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { t } from '../../lib/i18n';
 import { WHATSAPP_NUMBER } from '../../config';
+import { api } from '../../lib/api';
 
 import { Card, Button, EmptyState } from '../../components/ui';
 
 export default function Cart({ lang, cart, setCart, setPage, isLoggedIn }) {
   const [showConfirm, setShowConfirm] = useState(false);
+  const [sending, setSending] = useState(false);
+const [error, setError] = useState('');
 
   const updateQty = (id, delta) => {
     setCart(cart.map(c => c.product.id === id ? { ...c, qty: Math.max(1, c.qty + delta) } : c));
@@ -18,10 +21,24 @@ export default function Cart({ lang, cart, setCart, setPage, isLoggedIn }) {
     return encodeURIComponent(`Hello Maitrichi Kulfi! 🍦\n\nI would like to place an inquiry for:\n${lines}\n\nTotal: ₹${total}\n\nKindly share availability and delivery details. Thank you!`);
   };
 
-  const handleSend = () => {
-    if (!isLoggedIn) { setPage('login'); return; }
-    setShowConfirm(true);
-  };
+  const handleSend = async () => {
+  if (!isLoggedIn) { setPage('login'); return; }
+  setSending(true);
+  setError('');
+  try {
+    await api('/inquiries', {
+      method: 'POST',
+      body: JSON.stringify({
+        items: cart.map(c => ({ productId: c.product.id, qty: c.qty })),
+      }),
+    });
+    setShowConfirm(true);   // saved -> now show the WhatsApp step
+  } catch (e) {
+    setError(e.message);
+  } finally {
+    setSending(false);
+  }
+};
 
   if (showConfirm) {
     return (
@@ -94,9 +111,10 @@ export default function Cart({ lang, cart, setCart, setPage, isLoggedIn }) {
           <span className="text-2xl font-900 text-[#d63384]">₹{total}</span>
         </div>
         <p className="text-xs text-[#6b6680] mb-4 text-center">This is an inquiry only — no payment required</p>
-        <Button onClick={handleSend} size="lg" className="w-full">
-          {isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
-        </Button>
+        <Button onClick={handleSend} size="lg" className="w-full" disabled={sending}>
+  {sending ? '⏳ Saving…' : isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
+</Button>
+{error && <p className="text-sm text-red-500 text-center mt-2">{error}</p>}
         {!isLoggedIn && <p className="text-xs text-[#6b6680] text-center mt-2">You'll be asked to login first</p>}
       </Card>
     </div>
