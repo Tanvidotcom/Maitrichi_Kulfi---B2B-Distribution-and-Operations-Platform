@@ -44,12 +44,7 @@ export function LoginPage({ lang, setPage, onLogin }) {
             <button onClick={() => setPage('register')} className="text-[#d63384] font-700 cursor-pointer hover:underline">{t(lang, 'register')}</button>
           </p>
         </div>
-        <div className="mt-4 p-4 bg-[#fff5f8] rounded-xl border border-[#f0d6e8] text-left text-xs text-[#6b6680] flex flex-col gap-1.5">
-          <p className="font-700 text-[#1a1127]">💡 Demo Accounts (Password: Tanvi@123):</p>
-          <p>• <span className="font-700 text-[#d63384]">Admin:</span> 9000000001 (Opens Admin Dashboard)</p>
-          <p>• <span className="font-700 text-[#d63384]">Manager:</span> 9000000002 (Opens Manager Dashboard)</p>
-          <p>• <span className="font-700 text-[#d63384]">Customer / Visitor:</span> Register above to browse & send WhatsApp inquiries</p>
-        </div>
+        
       </Card>
     </div>
   );
