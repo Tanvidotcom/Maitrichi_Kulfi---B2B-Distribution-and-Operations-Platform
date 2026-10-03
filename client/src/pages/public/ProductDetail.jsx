@@ -50,11 +50,11 @@ export default function ProductDetail({ lang, productId, setPage, addToCart }) {
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <Card className="p-3 text-center">
-              <p className="text-xs text-[#6b6680] font-600">Weight</p>
+              <p className="text-xs text-[#6b6680] font-600">{t(lang, 'weight')}</p>
               <p className="text-lg font-800 text-[#1a1127]">{product.weight}</p>
             </Card>
             <Card className="p-3 text-center">
-              <p className="text-xs text-[#6b6680] font-600">Flavour</p>
+              <p className="text-xs text-[#6b6680] font-600">{t(lang, 'flavour')}</p>
               <p className="text-lg font-800 text-[#1a1127]">{product.flavour}</p>
             </Card>
           </div>

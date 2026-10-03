@@ -48,17 +48,17 @@ export default function Home({ lang, setPage, addToCart }) {
             <div className="mt-8 flex items-center gap-6">
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">{products.length}</p>
-                <p className="text-xs text-[#6b6680] font-600">Products</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'products')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">14</p>
-                <p className="text-xs text-[#6b6680] font-600">Districts</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'districts')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">2021</p>
-                <p className="text-xs text-[#6b6680] font-600">Est.</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'est')}</p>
               </div>
             </div>
           </div>
@@ -103,14 +103,14 @@ export default function Home({ lang, setPage, addToCart }) {
               <Badge color="pink">🏆 Best Seller</Badge>
               <h3 className="mt-3 text-3xl font-900 text-[#1a1127]">{bestseller.name}</h3>
               <p className="text-sm text-[#6b6680] font-600">{bestseller.nameMr}</p>
-              <p className="mt-3 text-[#6b6680]">{bestseller.description}</p>
+              <p className="mt-3 text-[#6b6680]">{lang === 'mr' ? bestseller.descriptionMr : bestseller.description}</p>
               <div className="mt-4 flex items-center gap-4">
                 <span className="text-3xl font-900 text-[#d63384]">₹{bestseller.price}</span>
                 <span className="text-sm text-[#6b6680]">{bestseller.weight} · {t(lang, 'perPiece')}</span>
               </div>
               <div className="mt-6 flex gap-3">
                 <Button onClick={() => { addToCart(bestseller); }} size="lg">{t(lang, 'addToCart')}</Button>
-                <Button onClick={() => setPage('product-detail-1')} variant="outline" size="lg">View Details</Button>
+                <Button onClick={() => setPage('product-detail-1')} variant="outline" size="lg">{t(lang, 'viewDetails')}</Button>
               </div>
             </div>
           </div>
@@ -192,13 +192,13 @@ export default function Home({ lang, setPage, addToCart }) {
             <p className="text-sm text-white/60">Handcrafted kulfis and ice creams since 2021. Delivering joy across Maharashtra.</p>
           </div>
           <div>
-            <p className="font-700 mb-3 text-[#f9a8d4]">Quick Links</p>
+            <p className="font-700 mb-3 text-[#f9a8d4]">{t(lang, 'quickLinks')}</p>
             {['home','products','franchise','contact'].map(k => (
-              <button key={k} onClick={() => setPage(k)} className="block text-sm text-white/70 hover:text-white mb-2 cursor-pointer capitalize">{k}</button>
+              <button key={k} onClick={() => setPage(k)} className="block text-sm text-white/70 hover:text-white mb-2 cursor-pointer capitalize">{t(lang, k)}</button>
             ))}
           </div>
           <div>
-            <p className="font-700 mb-3 text-[#f9a8d4]">Connect with us</p>
+            <p className="font-700 mb-3 text-[#f9a8d4]">{t(lang, 'connectWithUs')}</p>
             <div className="flex gap-3">
               {BUSINESS.instagram && (
                 <a href={BUSINESS.instagram} target="_blank" rel="noreferrer"

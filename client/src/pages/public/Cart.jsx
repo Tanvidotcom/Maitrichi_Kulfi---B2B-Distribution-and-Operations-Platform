@@ -44,9 +44,8 @@ const [error, setError] = useState('');
     return (
       <div className="page-enter max-w-lg mx-auto px-4 py-16 text-center">
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center text-4xl mx-auto mb-6">✅</div>
-        <h2 className="text-2xl font-900 text-[#1a1127]">Inquiry Ready!</h2>
-        <p className="text-[#6b6680] mt-2">Click below to open WhatsApp with your pre-filled inquiry message.</p>
-        <Card className="mt-6 p-4 text-left bg-[#f0fdf4] border-green-200">
+        <h2 className="text-2xl font-900 text-[#1a1127]">{t(lang, 'inquiryReady')}</h2>
+          <p className="text-[#6b6680] mt-2">{t(lang, 'whatsappHint')}</p>        <Card className="mt-6 p-4 text-left bg-[#f0fdf4] border-green-200">
           {cart.map(c => (
             <div key={c.product.id} className="flex justify-between text-sm py-1 border-b border-green-100 last:border-0">
               <span className="font-600 text-[#1a1127]">{c.product.name} × {c.qty}</span>
@@ -54,16 +53,16 @@ const [error, setError] = useState('');
             </div>
           ))}
           <div className="flex justify-between text-base font-800 text-[#1a1127] mt-3 pt-2 border-t-2 border-green-300">
-            <span>Total</span><span>₹{total}</span>
+            <span>{t(lang, 'total')}</span><span>₹{total}</span>
           </div>
         </Card>
         <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage()}`} target="_blank" rel="noreferrer"
           className="mt-6 w-full flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-800 py-4 rounded-2xl text-base shadow-lg transition-colors cursor-pointer">
-          📱 Open WhatsApp & Send
+          📱 {t(lang, 'openWhatsApp')}
         </a>
         <button onClick={() => { setShowConfirm(false); setCart([]); setPage('products'); }}
           className="mt-4 text-sm text-[#6b6680] hover:text-[#d63384] cursor-pointer font-600">
-          Done — Continue browsing
+          {t(lang, 'continueBrowsing')}
         </button>
       </div>
     );
@@ -73,7 +72,7 @@ const [error, setError] = useState('');
     return (
       <div className="page-enter max-w-lg mx-auto px-4 py-8">
         <h1 className="text-2xl font-900 text-[#1a1127] mb-6">{t(lang, 'cart')}</h1>
-        <EmptyState icon="🛒" title={t(lang, 'inquiryEmpty')} subtitle="Add products to get started"
+        <EmptyState icon="🛒" title={t(lang, 'inquiryEmpty')} subtitle={t(lang, 'addProductsStart')}
           action={<Button onClick={() => setPage('products')}>{t(lang, 'noCart')}</Button>} />
       </div>
     );
@@ -90,7 +89,7 @@ const [error, setError] = useState('');
             <div className="flex-1 min-w-0">
               <p className="font-700 text-[#1a1127] truncate">{c.product.name}</p>
               <p className="text-xs text-[#6b6680]">{c.product.nameMr} · {c.product.weight}</p>
-              <p className="text-sm font-700 text-[#d63384] mt-1">₹{c.product.price} each</p>
+              <p className="text-sm font-700 text-[#d63384] mt-1">₹{c.product.price} {t(lang, 'each')}</p>
             </div>
             <div className="flex flex-col items-end gap-2">
               <div className="flex items-center gap-2 bg-[#fff5f8] rounded-xl border border-[#f0d6e8] px-2 py-1">
@@ -110,12 +109,12 @@ const [error, setError] = useState('');
           <span className="text-lg font-700 text-[#1a1127]">{t(lang, 'total')}</span>
           <span className="text-2xl font-900 text-[#d63384]">₹{total}</span>
         </div>
-        <p className="text-xs text-[#6b6680] mb-4 text-center">This is an inquiry only — no payment required</p>
+        <p className="text-xs text-[#6b6680] mb-4 text-center">{t(lang, 'inquiryOnly')}</p>
         <Button onClick={handleSend} size="lg" className="w-full" disabled={sending}>
-  {sending ? '⏳ Saving…' : isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
+  {sending ? `⏳ ${t(lang, 'saving')}` : isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
 </Button>
 {error && <p className="text-sm text-red-500 text-center mt-2">{error}</p>}
-        {!isLoggedIn && <p className="text-xs text-[#6b6680] text-center mt-2">You'll be asked to login first</p>}
+        {!isLoggedIn && <p className="text-xs text-[#6b6680] text-center mt-2">{t(lang, 'askedToLogin')}</p>}
       </Card>
     </div>
   );
