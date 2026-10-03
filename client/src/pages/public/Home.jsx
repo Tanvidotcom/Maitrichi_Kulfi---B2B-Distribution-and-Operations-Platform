@@ -1,7 +1,8 @@
 import React from 'react';
 import { t } from '../../lib/i18n';
 import { WHATSAPP_NUMBER, PHONE_DISPLAY } from '../../config';
-import { reviews, categories } from '../../data/mock';
+import { categories } from '../../data/mock';
+import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
 import { Card, Badge, Button, StarRating } from '../../components/ui';
 
@@ -21,6 +22,8 @@ const categoryImages = {
 export default function Home({ lang, setPage, addToCart }) {
   const { products } = useProducts();
   const bestseller = products[0];
+  const { reviews } = useReviews();
+  const initials = (n) => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
   if (!bestseller) return <div className="page-enter p-16 text-center text-[#6b6680]">Loading…</div>;
 
   return (
@@ -142,7 +145,7 @@ export default function Home({ lang, setPage, addToCart }) {
               <StarRating rating={r.rating} />
               <p className="mt-3 text-sm text-[#1a1127] leading-relaxed">"{r.text}"</p>
               <div className="mt-4 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#d63384] font-800 text-sm">{r.avatar}</div>
+                <div className="w-9 h-9 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#d63384] font-800 text-sm">{initials(r.name)}</div>
                 <div>
                   <p className="text-sm font-700 text-[#1a1127]">{r.name}</p>
                   <p className="text-xs text-[#6b6680]">{r.city}</p>
