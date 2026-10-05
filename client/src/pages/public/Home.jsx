@@ -1,6 +1,6 @@
 import React from 'react';
 import { t } from '../../lib/i18n';
-import { WHATSAPP_NUMBER, PHONE_DISPLAY } from '../../config';
+import { WHATSAPP_NUMBER, BUSINESS } from '../../config';
 import { categories } from '../../data/mock';
 import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
@@ -47,7 +47,7 @@ export default function Home({ lang, setPage, addToCart }) {
             </div>
             <div className="mt-8 flex items-center gap-6">
               <div className="text-center">
-                <p className="text-2xl font-900 text-[#d63384]">50+</p>
+                <p className="text-2xl font-900 text-[#d63384]">{products.length}</p>
                 <p className="text-xs text-[#6b6680] font-600">Products</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
@@ -136,43 +136,47 @@ export default function Home({ lang, setPage, addToCart }) {
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-900 text-[#1a1127] mb-6">💬 {t(lang, 'reviews')}</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {reviews.map(r => (
-            <Card key={r.id} className="p-5">
-              <StarRating rating={r.rating} />
-              <p className="mt-3 text-sm text-[#1a1127] leading-relaxed">"{r.text}"</p>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#d63384] font-800 text-sm">{initials(r.name)}</div>
-                <div>
-                  <p className="text-sm font-700 text-[#1a1127]">{r.name}</p>
-                  <p className="text-xs text-[#6b6680]">{r.city}</p>
+      {/* Reviews (from the database) */}
+      {reviews.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+          <h2 className="text-2xl font-900 text-[#1a1127] mb-6">💬 {t(lang, 'reviews')}</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {reviews.map(r => (
+              <Card key={r.id} className="p-5">
+                <StarRating rating={r.rating} />
+                <p className="mt-3 text-sm text-[#1a1127] leading-relaxed">"{r.text}"</p>
+                <div className="mt-4 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#d63384] font-800 text-sm">{initials(r.name)}</div>
+                  <div>
+                    <p className="text-sm font-700 text-[#1a1127]">{r.name}</p>
+                    <p className="text-xs text-[#6b6680]">{r.city}</p>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </section>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* FSSAI Badge */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <Card className="p-6 flex flex-col sm:flex-row items-center gap-6 bg-gradient-to-r from-[#fff5f8] to-white">
-          <div className="w-20 h-20 rounded-2xl border-4 border-[#f9a8d4] flex items-center justify-center shrink-0 bg-white">
-            <div className="text-center">
-              <p className="text-[9px] font-900 text-[#d63384] uppercase leading-tight">FSSAI</p>
-              <p className="text-[20px]">✅</p>
-              <p className="text-[8px] font-700 text-[#6b6680]">Licensed</p>
+      {/* FSSAI Badge: shown only when a real FSSAI number is set in config.js */}
+      {BUSINESS.fssai && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <Card className="p-6 flex flex-col sm:flex-row items-center gap-6 bg-gradient-to-r from-[#fff5f8] to-white">
+            <div className="w-20 h-20 rounded-2xl border-4 border-[#f9a8d4] flex items-center justify-center shrink-0 bg-white">
+              <div className="text-center">
+                <p className="text-xs font-900 text-[#d63384] uppercase leading-tight">FSSAI</p>
+                <p className="text-[20px]">✅</p>
+                <p className="text-xs font-700 text-[#6b6680]">Licensed</p>
+              </div>
             </div>
-          </div>
-          <div>
-            <p className="text-lg font-800 text-[#1a1127]">{t(lang, 'fssai')}</p>
-            <p className="text-sm text-[#6b6680] mt-1">License No: <strong className="text-[#1a1127]">21523999000####</strong> (placeholder)</p>
-            <p className="text-xs text-[#6b6680] mt-1">All our products meet FSSAI standards for safety and hygiene. Manufactured in Baramati, Maharashtra.</p>
-          </div>
-        </Card>
-      </section>
+            <div>
+              <p className="text-lg font-800 text-[#1a1127]">{t(lang, 'fssai')}</p>
+              <p className="text-sm text-[#6b6680] mt-1">License No: <strong className="text-[#1a1127]">{BUSINESS.fssai}</strong></p>
+              <p className="text-xs text-[#6b6680] mt-1">All our products meet FSSAI standards for safety and hygiene. Manufactured in Baramati, Maharashtra.</p>
+            </div>
+          </Card>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="bg-[#1a1127] text-white mt-8 py-12 px-4">
@@ -196,19 +200,29 @@ export default function Home({ lang, setPage, addToCart }) {
           <div>
             <p className="font-700 mb-3 text-[#f9a8d4]">Connect with us</p>
             <div className="flex gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noreferrer"
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#d63384] flex items-center justify-center transition-colors cursor-pointer">📸</a>
+              {BUSINESS.instagram && (
+                <a href={BUSINESS.instagram} target="_blank" rel="noreferrer"
+                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#d63384] flex items-center justify-center transition-colors cursor-pointer">📸</a>
+              )}
               <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer"
                 className="w-10 h-10 rounded-xl bg-white/10 hover:bg-green-500 flex items-center justify-center transition-colors cursor-pointer">📱</a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer"
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-blue-600 flex items-center justify-center transition-colors cursor-pointer">👍</a>
+              {BUSINESS.facebook && (
+                <a href={BUSINESS.facebook} target="_blank" rel="noreferrer"
+                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-blue-600 flex items-center justify-center transition-colors cursor-pointer">👍</a>
+              )}
             </div>
-            <p className="text-xs text-white/50 mt-4">Baramati, Pune District, Maharashtra 413102</p>
+            {BUSINESS.address && <p className="text-xs text-white/50 mt-4">{BUSINESS.address}</p>}
           </div>
         </div>
         <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2">
           <p className="text-xs text-white/40">© 2026 Maitrichi Kulfi. All rights reserved.</p>
-          <p className="text-xs text-white/40">FSSAI Lic. 21523999000#### | GST: 27AABCM1234A1Z5</p>
+          {(BUSINESS.fssai || BUSINESS.gst) && (
+            <p className="text-xs text-white/40">
+              {BUSINESS.fssai && `FSSAI Lic. ${BUSINESS.fssai}`}
+              {BUSINESS.fssai && BUSINESS.gst && ' | '}
+              {BUSINESS.gst && `GST: ${BUSINESS.gst}`}
+            </p>
+          )}
         </div>
       </footer>
     </div>
