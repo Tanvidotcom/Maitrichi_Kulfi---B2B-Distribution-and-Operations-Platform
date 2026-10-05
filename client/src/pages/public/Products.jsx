@@ -29,7 +29,7 @@ export default function Products({ lang, setPage, addToCart }) {
   return (
     <div className="page-enter max-w-7xl mx-auto px-4 sm:px-6 py-8">
       <h1 className="text-3xl font-900 text-[#1a1127] mb-2">{t(lang, 'products')}</h1>
-      <p className="text-[#6b6680] mb-6">उत्पादने — Fresh from our factory in Baramati</p>
+      <p className="text-[#6b6680] mb-6">{lang === 'mr' ? 'बारामतीतील आमच्या कारखान्यातून ताजे' : 'Fresh from our factory in Baramati'}</p>
 
       {/* Search */}
       <div className="relative mb-6">
@@ -40,7 +40,7 @@ export default function Products({ lang, setPage, addToCart }) {
 
       {/* Category chips */}
       <div className="mb-4">
-        <p className="text-xs font-700 text-[#6b6680] uppercase tracking-widest mb-2">Category</p>
+        <p className="text-xs font-700 text-[#6b6680] uppercase tracking-widest mb-2">{t(lang, 'category')}</p>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setSelCat(null)} className={`px-4 py-1.5 rounded-full text-sm font-700 transition-colors cursor-pointer ${!selCat ? 'bg-[#d63384] text-white' : 'bg-white border border-[#f0d6e8] text-[#6b6680] hover:border-[#f9a8d4]'}`}>All</button>
           {categories.map(c => (
@@ -54,7 +54,7 @@ export default function Products({ lang, setPage, addToCart }) {
 
       {/* Flavour chips */}
       <div className="mb-8">
-        <p className="text-xs font-700 text-[#6b6680] uppercase tracking-widest mb-2">Flavour</p>
+        <p className="text-xs font-700 text-[#6b6680] uppercase tracking-widest mb-2">{t(lang, 'flavour')}</p>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setSelFlavour(null)} className={`px-4 py-1.5 rounded-full text-sm font-700 transition-colors cursor-pointer ${!selFlavour ? 'bg-[#1a1127] text-white' : 'bg-white border border-[#f0d6e8] text-[#6b6680] hover:border-[#f9a8d4]'}`}>All Flavours</button>
           {flavours.map(f => (
@@ -71,12 +71,12 @@ export default function Products({ lang, setPage, addToCart }) {
 
       {/* Grid */}
       {loading ? (
-        <div className="text-center py-20 text-[#6b6680]">Loading…</div>
+        <div className="text-center py-20 text-[#6b6680]">{t(lang, 'loading')}</div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-20">
           <p className="text-5xl mb-4">🔍</p>
-          <p className="text-xl font-700 text-[#1a1127]">No products found</p>
-          <p className="text-[#6b6680] mt-2">Try a different search or filter</p>
+          <p className="text-xl font-700 text-[#1a1127]">{t(lang, 'noProducts')}</p>
+          <p className="text-[#6b6680] mt-2">{t(lang, 'tryDifferent')}</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">

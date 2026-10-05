@@ -19,7 +19,7 @@ export default function Contact({ lang }) {
   return (
     <div className="page-enter max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <h1 className="text-3xl font-900 text-[#1a1127] mb-2">{t(lang, 'contactTitle')}</h1>
-      <p className="text-[#6b6680] mb-10">संपर्क आणि आउटलेट — Reach us across Maharashtra</p>
+      <p className="text-[#6b6680] mb-10">{lang === 'mr' ? 'संपूर्ण महाराष्ट्रात आमच्याशी संपर्क साधा' : 'Reach us across Maharashtra'}</p>
 
       {/* Contact cards */}
       <div className="grid sm:grid-cols-3 gap-4 mb-12">
@@ -63,7 +63,7 @@ export default function Contact({ lang }) {
       {/* Districts */}
       <div className="mb-12">
         <h2 className="text-xl font-800 text-[#1a1127] mb-2">{t(lang, 'districtsServed')}</h2>
-        <p className="text-sm text-[#6b6680] mb-5">जिल्हे — Active distribution across {districts.length} districts</p>
+        <p className="text-sm text-[#6b6680] mb-5"> {lang === 'mr' ? `${districts.length} जिल्ह्यांमध्ये सक्रिय वितरण` : `Active distribution across ${districts.length} districts`}</p>
         <div className="flex flex-wrap gap-3">
           {districts.map(d => (
             <span key={d} className="px-4 py-2 bg-white border border-[#f0d6e8] rounded-full text-sm font-700 text-[#1a1127] shadow-sm">

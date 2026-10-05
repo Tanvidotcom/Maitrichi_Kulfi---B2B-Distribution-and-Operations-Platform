@@ -1,6 +1,6 @@
 import React from 'react';
 import { t } from '../../lib/i18n';
-import { WHATSAPP_NUMBER, BUSINESS } from '../../config';
+import { BUSINESS } from '../../config';
 import { categories } from '../../data/mock';
 import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
@@ -24,7 +24,7 @@ export default function Home({ lang, setPage, addToCart }) {
   const bestseller = products[0];
   const { reviews } = useReviews();
   const initials = (n) => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  if (!bestseller) return <div className="page-enter p-16 text-center text-[#6b6680]">Loading…</div>;
+  if (!bestseller) return <div className="page-enter p-16 text-center text-[#6b6680]">{t(lang, 'loading')}</div>;
 
   return (
     <div className="page-enter">
@@ -48,17 +48,17 @@ export default function Home({ lang, setPage, addToCart }) {
             <div className="mt-8 flex items-center gap-6">
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">{products.length}</p>
-                <p className="text-xs text-[#6b6680] font-600">Products</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'products')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">14</p>
-                <p className="text-xs text-[#6b6680] font-600">Districts</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'districts')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
                 <p className="text-2xl font-900 text-[#d63384]">2021</p>
-                <p className="text-xs text-[#6b6680] font-600">Est.</p>
+                <p className="text-xs text-[#6b6680] font-600">{t(lang, 'est')}</p>
               </div>
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function Home({ lang, setPage, addToCart }) {
                   <p className="text-xs font-800 text-[#1a1127]">Kashmiri Honey Kulfi</p>
                   <p className="text-sm font-900 text-[#d63384]">₹40</p>
                 </div>
-                <Badge color="pink">Best Seller</Badge>
+                <Badge color="pink">{t(lang, 'bestseller')}</Badge>
               </div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function Home({ lang, setPage, addToCart }) {
           <div className="grid md:grid-cols-2 gap-0">
             <img src={bestseller.img} alt={bestseller.name} className="w-full h-72 object-cover" />
             <div className="p-8 flex flex-col justify-center">
-              <Badge color="pink">🏆 Best Seller</Badge>
+              <Badge color="pink">🏆 {t(lang, 'bestseller')}</Badge>
               <h3 className="mt-3 text-3xl font-900 text-[#1a1127]">{bestseller.name}</h3>
               <p className="text-sm text-[#6b6680] font-600">{bestseller.nameMr}</p>
               <p className="mt-3 text-[#6b6680]">{bestseller.description}</p>
@@ -110,7 +110,7 @@ export default function Home({ lang, setPage, addToCart }) {
               </div>
               <div className="mt-6 flex gap-3">
                 <Button onClick={() => { addToCart(bestseller); }} size="lg">{t(lang, 'addToCart')}</Button>
-                <Button onClick={() => setPage('product-detail-1')} variant="outline" size="lg">View Details</Button>
+                <Button onClick={() => setPage('product-detail-1')} variant="outline" size="lg">{t(lang, 'viewDetails')}</Button>
               </div>
             </div>
           </div>
@@ -177,54 +177,6 @@ export default function Home({ lang, setPage, addToCart }) {
           </Card>
         </section>
       )}
-
-      {/* Footer */}
-      <footer className="bg-[#1a1127] text-white mt-8 py-12 px-4">
-        <div className="max-w-7xl mx-auto grid sm:grid-cols-3 gap-8">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#d63384] to-[#f472b6] flex items-center justify-center text-white font-900 text-lg">मै</div>
-              <div>
-                <p className="font-900">Maitrichi Kulfi</p>
-                <p className="text-xs text-[#f9a8d4]">माईत्रीची कुल्फी</p>
-              </div>
-            </div>
-            <p className="text-sm text-white/60">Handcrafted kulfis and ice creams since 2021. Delivering joy across Maharashtra.</p>
-          </div>
-          <div>
-            <p className="font-700 mb-3 text-[#f9a8d4]">Quick Links</p>
-            {['home','products','franchise','contact'].map(k => (
-              <button key={k} onClick={() => setPage(k)} className="block text-sm text-white/70 hover:text-white mb-2 cursor-pointer capitalize">{k}</button>
-            ))}
-          </div>
-          <div>
-            <p className="font-700 mb-3 text-[#f9a8d4]">Connect with us</p>
-            <div className="flex gap-3">
-              {BUSINESS.instagram && (
-                <a href={BUSINESS.instagram} target="_blank" rel="noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#d63384] flex items-center justify-center transition-colors cursor-pointer">📸</a>
-              )}
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer"
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-green-500 flex items-center justify-center transition-colors cursor-pointer">📱</a>
-              {BUSINESS.facebook && (
-                <a href={BUSINESS.facebook} target="_blank" rel="noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-blue-600 flex items-center justify-center transition-colors cursor-pointer">👍</a>
-              )}
-            </div>
-            {BUSINESS.address && <p className="text-xs text-white/50 mt-4">{BUSINESS.address}</p>}
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p className="text-xs text-white/40">© 2026 Maitrichi Kulfi. All rights reserved.</p>
-          {(BUSINESS.fssai || BUSINESS.gst) && (
-            <p className="text-xs text-white/40">
-              {BUSINESS.fssai && `FSSAI Lic. ${BUSINESS.fssai}`}
-              {BUSINESS.fssai && BUSINESS.gst && ' | '}
-              {BUSINESS.gst && `GST: ${BUSINESS.gst}`}
-            </p>
-          )}
-        </div>
-      </footer>
     </div>
   );
 }
