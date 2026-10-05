@@ -1,11 +1,13 @@
-export const WHATSAPP_NUMBER = '919066036399'   // 91 + number, no + or spaces
-export const PHONE_DISPLAY = '+91 9066036399'
+const PHONE = '9066036399'
+export const WHATSAPP_NUMBER = `91${PHONE}`
+export const PHONE_DISPLAY = `+91 ${PHONE.slice(0, 5)} ${PHONE.slice(5)}`
+
 export const BUSINESS = {
-  email: '',
-  address: 'Real full address, Baramati, Pune 413102',
+  ownerName: 'Ganesh Kale',
+  email: 'Ganeshkale0016@gmail.com',
+  address: '4MP4+55, Katewadi, Maharashtra 4131022',
   fssai: '',
-  gst: '',
-  instagram:'' ,
+  instagram:'https://www.instagram.com/maitrichikulfi?stkn=M2RwN2V0ZjJ6bjNi' ,
   facebook: '',
   hours: 'Mon–Sat, 9 AM–6 PM',
 }

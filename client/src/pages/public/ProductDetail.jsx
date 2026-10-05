@@ -50,11 +50,11 @@ export default function ProductDetail({ lang, productId, setPage, addToCart }) {
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <Card className="p-3 text-center">
-              <p className="text-xs text-[#6b6680] font-600">Weight</p>
+              <p className="text-xs text-[#6b6680] font-600">{t(lang, 'weight')}</p>
               <p className="text-lg font-800 text-[#1a1127]">{product.weight}</p>
             </Card>
             <Card className="p-3 text-center">
-              <p className="text-xs text-[#6b6680] font-600">Flavour</p>
+              <p className="text-xs text-[#6b6680] font-600">{t(lang, 'flavour')}</p>
               <p className="text-lg font-800 text-[#1a1127]">{product.flavour}</p>
             </Card>
           </div>
@@ -70,7 +70,7 @@ export default function ProductDetail({ lang, productId, setPage, addToCart }) {
               <p className="text-4xl font-900 text-[#d63384]">₹{product.price}</p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-[#6b6680] font-600">Subtotal</p>
+              <p className="text-xs text-[#6b6680] font-600">{t(lang, 'subtotal')}</p>
               <p className="text-xl font-800 text-[#1a1127]">₹{product.price * qty}</p>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function ProductDetail({ lang, productId, setPage, addToCart }) {
           <Button onClick={handleAdd} size="lg" className={`mt-6 w-full ${added ? 'bg-green-500 hover:bg-green-600' : ''}`}>
             {added ? '✓ Added to Inquiry Cart!' : t(lang, 'addToCart')}
           </Button>
-          <p className="text-xs text-[#6b6680] mt-3 text-center">No payment required — this adds to your inquiry list</p>
+          <p className="text-xs text-[#6b6680] mt-3 text-center">{t(lang, 'noPayment')}</p>
 
           {/* Info pills */}
           <div className="mt-6 flex flex-wrap gap-2">

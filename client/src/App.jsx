@@ -4,6 +4,7 @@ import { useAuth } from './lib/AuthContext';
 
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
+import Footer from './components/Footer';
 
 import Home from './pages/public/Home';
 import Products from './pages/public/Products';
@@ -148,10 +149,13 @@ export default function App() {
             {renderPage()}
           </main>
         </div>
-      ) : (
-        <main className="flex-1">
-          {renderPage()}
-        </main>
+            ) : (
+        <>
+          <main className="flex-1">
+            {renderPage()}
+          </main>
+          <Footer lang={lang} setPage={navigateTo} />
+        </>
       )}
     </div>
   );

@@ -8,7 +8,7 @@ import { Card, Button, EmptyState } from '../../components/ui';
 export default function Cart({ lang, cart, setCart, setPage, isLoggedIn }) {
   const [showConfirm, setShowConfirm] = useState(false);
   const [sending, setSending] = useState(false);
-const [error, setError] = useState('');
+  const [error, setError] = useState('');
 
   const updateQty = (id, delta) => {
     setCart(cart.map(c => c.product.id === id ? { ...c, qty: Math.max(1, c.qty + delta) } : c));
@@ -22,30 +22,30 @@ const [error, setError] = useState('');
   };
 
   const handleSend = async () => {
-  if (!isLoggedIn) { setPage('login'); return; }
-  setSending(true);
-  setError('');
-  try {
-    await api('/inquiries', {
-      method: 'POST',
-      body: JSON.stringify({
-        items: cart.map(c => ({ productId: c.product.id, qty: c.qty })),
-      }),
-    });
-    setShowConfirm(true);   // saved -> now show the WhatsApp step
-  } catch (e) {
-    setError(e.message);
-  } finally {
-    setSending(false);
-  }
-};
+    if (!isLoggedIn) { setPage('login'); return; }
+    setSending(true);
+    setError('');
+    try {
+      await api('/inquiries', {
+        method: 'POST',
+        body: JSON.stringify({
+          items: cart.map(c => ({ productId: c.product.id, qty: c.qty })),
+        }),
+      });
+      setShowConfirm(true);   // saved -> now show the WhatsApp step
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSending(false);
+    }
+  };
 
   if (showConfirm) {
     return (
       <div className="page-enter max-w-lg mx-auto px-4 py-16 text-center">
         <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center text-4xl mx-auto mb-6">✅</div>
-        <h2 className="text-2xl font-900 text-[#1a1127]">Inquiry Ready!</h2>
-        <p className="text-[#6b6680] mt-2">Click below to open WhatsApp with your pre-filled inquiry message.</p>
+        <h2 className="text-2xl font-900 text-[#1a1127]">{t(lang, 'inquiryReady')}</h2>
+        <p className="text-[#6b6680] mt-2">{t(lang, 'inquiryReadySub')}</p>
         <Card className="mt-6 p-4 text-left bg-[#f0fdf4] border-green-200">
           {cart.map(c => (
             <div key={c.product.id} className="flex justify-between text-sm py-1 border-b border-green-100 last:border-0">
@@ -54,7 +54,7 @@ const [error, setError] = useState('');
             </div>
           ))}
           <div className="flex justify-between text-base font-800 text-[#1a1127] mt-3 pt-2 border-t-2 border-green-300">
-            <span>Total</span><span>₹{total}</span>
+            <span>{t(lang, 'total')}</span><span>₹{total}</span>
           </div>
         </Card>
         <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage()}`} target="_blank" rel="noreferrer"
@@ -73,7 +73,7 @@ const [error, setError] = useState('');
     return (
       <div className="page-enter max-w-lg mx-auto px-4 py-8">
         <h1 className="text-2xl font-900 text-[#1a1127] mb-6">{t(lang, 'cart')}</h1>
-        <EmptyState icon="🛒" title={t(lang, 'inquiryEmpty')} subtitle="Add products to get started"
+        <EmptyState icon="🛒" title={t(lang, 'inquiryEmpty')} subtitle={t(lang, 'addProductsStart')}
           action={<Button onClick={() => setPage('products')}>{t(lang, 'noCart')}</Button>} />
       </div>
     );
@@ -110,12 +110,12 @@ const [error, setError] = useState('');
           <span className="text-lg font-700 text-[#1a1127]">{t(lang, 'total')}</span>
           <span className="text-2xl font-900 text-[#d63384]">₹{total}</span>
         </div>
-        <p className="text-xs text-[#6b6680] mb-4 text-center">This is an inquiry only — no payment required</p>
+        <p className="text-xs text-[#6b6680] mb-4 text-center">{t(lang, 'inquiryOnly')}</p>
         <Button onClick={handleSend} size="lg" className="w-full" disabled={sending}>
-  {sending ? '⏳ Saving…' : isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
-</Button>
-{error && <p className="text-sm text-red-500 text-center mt-2">{error}</p>}
-        {!isLoggedIn && <p className="text-xs text-[#6b6680] text-center mt-2">You'll be asked to login first</p>}
+          {sending ? '⏳ Saving…' : isLoggedIn ? `📱 ${t(lang, 'sendOnWhatsApp')}` : `🔐 ${t(lang, 'loginToProceed')}`}
+        </Button>
+        {error && <p className="text-sm text-red-500 text-center mt-2">{error}</p>}
+        {!isLoggedIn && <p className="text-xs text-[#6b6680] text-center mt-2">{t(lang, 'loginFirst')}</p>}
       </Card>
     </div>
   );

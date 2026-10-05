@@ -67,7 +67,7 @@ export default function Header({ lang, setLang, role, currentPage, setPage, cart
             {/* Auth Button (Logout / Login) */}
             {isLoggedIn ? (
               <button onClick={onLogout} className="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-700 hover:bg-red-100 cursor-pointer transition-colors">
-                Logout
+                {t(lang, 'logout')}
               </button>
             ) : (
               <button onClick={() => setPage('login')} className="px-3 py-1.5 rounded-xl bg-[#d63384] text-white text-xs font-700 hover:bg-[#be185d] cursor-pointer">
@@ -101,7 +101,7 @@ export default function Header({ lang, setLang, role, currentPage, setPage, cart
             )}
             <div className="border-t border-[#f0d6e8] pt-2 mt-1">
               {isLoggedIn
-                ? <button onClick={() => { onLogout(); setMenuOpen(false); }} className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-700 text-red-600 cursor-pointer">Logout</button>
+                ? <button onClick={() => { onLogout(); setMenuOpen(false); }} className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-700 text-red-600 cursor-pointer">{t(lang, 'logout')}</button>
                 : <button onClick={() => { setPage('login'); setMenuOpen(false); }} className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-700 text-[#d63384] cursor-pointer">{t(lang, 'login')}</button>
               }
             </div>
