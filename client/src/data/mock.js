@@ -1,3 +1,14 @@
+// ---------------------------------------------------------------------------
+// Demo data for the website.
+//
+// - `products` and `reviews` are loaded into the database by server/prisma/seed.js
+//   (command: npx prisma db seed). The public website reads them from the database.
+// - Everything below them is still demo data used by the admin and franchise pages
+//   until those pages are connected to the database.
+//
+// To confirm with the owner: prices, weights and descriptions of every product.
+// ---------------------------------------------------------------------------
+
 export const products = [
   {
     id: 1, slug: 'kashmiri-honey-kulfi',
@@ -5,76 +16,82 @@ export const products = [
     category: 'Kulfi', weight: '80g', price: 40,
     description: 'Rich saffron-infused kulfi with pure Kashmiri honey and pistachios.',
     descriptionMr: 'काश्मिरी केशर आणि मधाने बनवलेली समृद्ध कुल्फी.',
-    img: 'https://images.unsplash.com/photo-1567206563114-c179706f7d57?w=600&h=400&fit=crop&auto=format',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Kashmiri_honey.jpg',
     badge: 'bestseller', flavour: 'Honey',
   },
   {
-    id: 2, slug: 'chocobar',
-    name: 'Chocobar', nameMr: 'चॉकोबार',
-    category: 'Choco bar', weight: '60g', price: 30,
-    description: 'Creamy vanilla ice cream coated in rich Belgian chocolate.',
-    descriptionMr: 'बेल्जियन चॉकलेटमध्ये व्हॅनिला आइसक्रीम.',
-    img: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&h=400&fit=crop&auto=format',
-    badge: null, flavour: 'Chocolate',
+    id: 2, slug: 'grand-pista',
+    name: 'Grand Pista', nameMr: 'ग्रँड पिस्ता',
+    category: 'Kulfi', weight: '60g', price: 30,
+    description: 'A rich, creamy kulfi loaded with pistachios.',
+    descriptionMr: 'पिस्त्याने भरलेली समृद्ध आणि मलाईदार कुल्फी.',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Grand_pista.jpg',
+    badge: null, flavour: 'Pista',
   },
   {
-    id: 3, slug: 'mango-cup',
-    name: 'Mango Cup', nameMr: 'आंबा कप',
-    category: 'Cup', weight: '100ml', price: 32,
-    description: 'Alphonso mango pulp blended into a smooth, refreshing cup.',
-    descriptionMr: 'हापूस आंब्याच्या रसाने बनवलेला कप.',
-    img: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&h=400&fit=crop&auto=format',
+    id: 3, slug: 'mango-kulfi',
+    name: 'Mango Kulfi', nameMr: 'आंबा कुल्फी',
+    category: 'Kulfi', weight: '100ml', price: 32,
+    description: 'Smooth, creamy kulfi made with ripe mango.',
+    descriptionMr: 'पिकलेल्या आंब्याने बनवलेली मलाईदार कुल्फी.',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Mango.jpg',
     badge: 'new', flavour: 'Mango',
   },
   {
-    id: 4, slug: 'strawberry-cone',
-    name: 'Strawberry Cone', nameMr: 'स्ट्रॉबेरी कोन',
-    category: 'Cone', weight: '90g', price: 35,
-    description: 'Fresh strawberry ice cream in a crispy waffle cone.',
-    descriptionMr: 'क्रिस्पी कोनमध्ये स्ट्रॉबेरी आइसक्रीम.',
-    img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&h=400&fit=crop&auto=format',
-    badge: null, flavour: 'Strawberry',
+    id: 4, slug: 'gulkand-kulfi',
+    name: 'Gulkand Kulfi', nameMr: 'गुलकंद कुल्फी',
+    category: 'Kulfi', weight: '90g', price: 35,
+    description: 'Traditional kulfi with the sweet, cooling flavour of gulkand (rose petal preserve).',
+    descriptionMr: 'गुलकंदाच्या गोड आणि थंडाव्याच्या चवीची पारंपारिक कुल्फी.',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Gulkand.jpg',
+    badge: null, flavour: 'Gulkand',
   },
   {
-    id: 5, slug: 'family-pack-vanilla',
-    name: 'Vanilla Family Pack', nameMr: 'व्हॅनिला फॅमिली पॅक',
-    category: 'Family pack', weight: '500ml', price: 120,
-    description: 'Classic vanilla ice cream for the whole family.',
-    descriptionMr: 'संपूर्ण कुटुंबासाठी क्लासिक व्हॅनिला.',
-    img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&h=400&fit=crop&auto=format',
-    badge: 'popular', flavour: 'Vanilla',
-  },
-  {
-    id: 6, slug: 'kesar-pista-kulfi',
-    name: 'Kesar Pista Kulfi', nameMr: 'केशर पिस्ता कुल्फी',
+    id: 6, slug: 'pista-kulfi',
+    name: 'Pista Kulfi', nameMr: 'पिस्ता कुल्फी',
     category: 'Kulfi', weight: '80g', price: 45,
     description: 'Traditional kulfi with saffron and crushed pistachios.',
     descriptionMr: 'केशर आणि पिस्त्याने बनवलेली पारंपारिक कुल्फी.',
-    img: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600&h=400&fit=crop&auto=format',
-    badge: null, flavour: 'Kesar',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Pista.jpg',
+    badge: null, flavour: 'Pista',
   },
   {
-    id: 7, slug: 'butterscotch-cup',
-    name: 'Butterscotch Cup', nameMr: 'बटरस्कॉच कप',
-    category: 'Cup', weight: '100ml', price: 32,
-    description: 'Smooth butterscotch ice cream with caramel swirls.',
-    descriptionMr: 'कॅरामेलसह स्मूथ बटरस्कॉच.',
-    img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&h=400&fit=crop&auto=format',
-    badge: null, flavour: 'Butterscotch',
+    id: 8, slug: 'mawa-kulfi',
+    name: 'Mawa Kulfi', nameMr: 'मावा कुल्फी',
+    category: 'Kulfi', weight: '90g', price: 38,
+    description: 'Traditional kulfi made with thickened milk (mawa), rich and creamy.',
+    descriptionMr: 'मावा घालून बनवलेली समृद्ध आणि मलाईदार पारंपारिक कुल्फी.',
+    img: 'https://res.cloudinary.com/w2p40kzt/image/upload/f_auto,q_auto,w_1000/v1791807794/Mava.jpg',
+    badge: null, flavour: 'Mawa',
   },
-  {
-    id: 8, slug: 'choco-vanilla-cone',
-    name: 'Choco Vanilla Cone', nameMr: 'चॉको व्हॅनिला कोन',
-    category: 'Cone', weight: '90g', price: 38,
-    description: 'Double flavour cone — chocolate and vanilla swirl.',
-    descriptionMr: 'चॉकलेट आणि व्हॅनिला स्विर्ल कोन.',
-    img: 'https://images.unsplash.com/photo-1538489949601-cbabf5b0c105?w=600&h=400&fit=crop&auto=format',
-    badge: null, flavour: 'Chocolate',
-  },
+
+  // ---- Removed from the website: these two were sample products from the Figma
+  // ---- design and have no photo from the owner. If the owner sells them, copy a
+  // ---- block back into the list above (without the // marks) and add a photo link.
+  //
+  // {
+  //   id: 5, slug: 'family-pack-vanilla',
+  //   name: 'Vanilla Family Pack', nameMr: 'व्हॅनिला फॅमिली पॅक',
+  //   category: 'Family pack', weight: '500ml', price: 120,
+  //   description: 'Classic vanilla ice cream for the whole family.',
+  //   descriptionMr: 'संपूर्ण कुटुंबासाठी क्लासिक व्हॅनिला.',
+  //   img: 'PASTE_CLOUDINARY_LINK_HERE',
+  //   badge: 'popular', flavour: 'Vanilla',
+  // },
+  // {
+  //   id: 7, slug: 'butterscotch-cup',
+  //   name: 'Butterscotch Cup', nameMr: 'बटरस्कॉच कप',
+  //   category: 'Cup', weight: '100ml', price: 32,
+  //   description: 'Smooth butterscotch ice cream with caramel swirls.',
+  //   descriptionMr: 'कॅरामेलसह स्मूथ बटरस्कॉच.',
+  //   img: 'PASTE_CLOUDINARY_LINK_HERE',
+  //   badge: null, flavour: 'Butterscotch',
+  // },
 ];
 
-export const categories = ['Ice cream', 'Cup', 'Cone', 'Choco bar', 'Family pack', 'Kulfi'];
-export const flavours = ['Mango', 'Chocolate', 'Strawberry', 'Vanilla', 'Honey', 'Kesar', 'Butterscotch'];
+// The Products page filters still read these two lists (see Step 5 to make them automatic).
+export const categories = ['Kulfi'];
+export const flavours = ['Honey', 'Pista', 'Mango', 'Gulkand', 'Mawa'];
 export const weights = ['50g', '60g', '80g', '90g', '100ml', '120g', '500ml'];
 
 export const reviews = [
@@ -83,6 +100,10 @@ export const reviews = [
   { id: 3, name: 'Sunita Jadhav', city: 'Solapur', text: 'Pure ingredients, great taste. We order every week from our shop.', rating: 4, avatar: 'SJ' },
   { id: 4, name: 'Anand More', city: 'Satara', text: 'Excellent product and reliable distribution. Highly recommend!', rating: 5, avatar: 'AM' },
 ];
+
+// ---------------------------------------------------------------------------
+// Demo data for the admin and franchise pages (not connected to the database yet)
+// ---------------------------------------------------------------------------
 
 export const users = [
   { id: 1, name: 'Vijay Kulkarni', phone: '9876543210', email: 'vijay@gmail.com', business: 'Vijay Sweets', city: 'Pune', type: 'Distributor', status: 'Approved', gst: '27AAACV0123A1Z5' },
@@ -93,26 +114,25 @@ export const users = [
 ];
 
 export const inquiries = [
-  { id: 1, name: 'Rajesh Pawar', phone: '9821345670', city: 'Ahmednagar', message: 'Interested in bulk order for Kashmiri Honey Kulfi and Chocobar.', status: 'New', date: '2026-09-18', type: 'Distributor' },
-  { id: 2, name: 'Shruti Bane', phone: '9712345678', city: 'Latur', message: 'Need pricing for family packs. We run a retail shop.', status: 'Contacted', date: '2026-09-17', type: 'Retailer' },
+  { id: 1, name: 'Rajesh Pawar', phone: '9821345670', city: 'Ahmednagar', message: 'Interested in bulk order for Kashmiri Honey Kulfi and Grand Pista.', status: 'New', date: '2026-09-18', type: 'Distributor' },
+  { id: 2, name: 'Shruti Bane', phone: '9712345678', city: 'Latur', message: 'Need pricing for Mango Kulfi. We run a retail shop.', status: 'Contacted', date: '2026-09-17', type: 'Retailer' },
   { id: 3, name: 'Manoj Shinde', phone: '9603456789', city: 'Osmanabad', message: 'Want to become a distributor in Osmanabad area.', status: 'Closed', date: '2026-09-15', type: 'Distributor' },
   { id: 4, name: 'Kavita Nimse', phone: '9504567890', city: 'Beed', message: 'Interested in franchise for Beed.', status: 'New', date: '2026-09-19', type: 'Franchise' },
 ];
 
 export const dispatches = [
-  { id: 'D001', destination: 'Pune – Vijay Kulkarni', date: '2026-09-19', driver: 'Sunil Kamble', vehicle: 'MH-12 AB 3456', items: [{name:'Kashmiri Honey Kulfi', qty:200},{name:'Chocobar',qty:150}], status: 'In Transit' },
-  { id: 'D002', destination: 'Nashik – Meena Sawant', date: '2026-09-18', driver: 'Ramesh Shinde', vehicle: 'MH-09 CD 7890', items: [{name:'Mango Cup',qty:100},{name:'Kesar Pista Kulfi',qty:80}], status: 'Delivered' },
-  { id: 'D003', destination: 'Satara – Suresh Gaikwad', date: '2026-09-17', driver: 'Pravin Jadhav', vehicle: 'MH-11 EF 1234', items: [{name:'Vanilla Family Pack',qty:50}], status: 'Delivered' },
+  { id: 'D001', destination: 'Pune – Vijay Kulkarni', date: '2026-09-19', driver: 'Sunil Kamble', vehicle: 'MH-12 AB 3456', items: [{name:'Kashmiri Honey Kulfi', qty:200},{name:'Grand Pista',qty:150}], status: 'In Transit' },
+  { id: 'D002', destination: 'Nashik – Meena Sawant', date: '2026-09-18', driver: 'Ramesh Shinde', vehicle: 'MH-09 CD 7890', items: [{name:'Mango Kulfi',qty:100},{name:'Pista Kulfi',qty:80}], status: 'Delivered' },
+  { id: 'D003', destination: 'Satara – Suresh Gaikwad', date: '2026-09-17', driver: 'Pravin Jadhav', vehicle: 'MH-11 EF 1234', items: [{name:'Mawa Kulfi',qty:50}], status: 'Delivered' },
 ];
 
 export const stock = [
   { id: 1, name: 'Kashmiri Honey Kulfi', nameMr: 'काश्मिरी हनी कुल्फी', qty: 320, minQty: 100, unit: 'pcs', status: 'ok' },
-  { id: 2, name: 'Chocobar', nameMr: 'चॉकोबार', qty: 85, minQty: 100, unit: 'pcs', status: 'low' },
-  { id: 3, name: 'Mango Cup', nameMr: 'आंबा कप', qty: 420, minQty: 150, unit: 'pcs', status: 'ok' },
-  { id: 4, name: 'Strawberry Cone', nameMr: 'स्ट्रॉबेरी कोन', qty: 30, minQty: 80, unit: 'pcs', status: 'critical' },
-  { id: 5, name: 'Vanilla Family Pack', nameMr: 'व्हॅनिला फॅमिली पॅक', qty: 180, minQty: 50, unit: 'pcs', status: 'ok' },
-  { id: 6, name: 'Kesar Pista Kulfi', nameMr: 'केशर पिस्ता कुल्फी', qty: 110, minQty: 100, unit: 'pcs', status: 'ok' },
-  { id: 7, name: 'Butterscotch Cup', nameMr: 'बटरस्कॉच कप', qty: 60, minQty: 80, unit: 'pcs', status: 'low' },
+  { id: 2, name: 'Grand Pista', nameMr: 'ग्रँड पिस्ता', qty: 85, minQty: 100, unit: 'pcs', status: 'low' },
+  { id: 3, name: 'Mango Kulfi', nameMr: 'आंबा कुल्फी', qty: 420, minQty: 150, unit: 'pcs', status: 'ok' },
+  { id: 4, name: 'Gulkand Kulfi', nameMr: 'गुलकंद कुल्फी', qty: 30, minQty: 80, unit: 'pcs', status: 'critical' },
+  { id: 5, name: 'Pista Kulfi', nameMr: 'पिस्ता कुल्फी', qty: 110, minQty: 100, unit: 'pcs', status: 'ok' },
+  { id: 6, name: 'Mawa Kulfi', nameMr: 'मावा कुल्फी', qty: 60, minQty: 80, unit: 'pcs', status: 'low' },
 ];
 
 export const workers = [
@@ -131,20 +151,20 @@ export const salesData = [
 ];
 
 export const productSalesData = [
-  { name: 'Kashmiri Kulfi', sales: 3200 },
-  { name: 'Chocobar', sales: 2800 },
-  { name: 'Mango Cup', sales: 2400 },
-  { name: 'Kesar Pista', sales: 1900 },
-  { name: 'Vanilla Pack', sales: 1400 },
-  { name: 'Strawberry Cone', sales: 1100 },
+  { name: 'Kashmiri Honey', sales: 3200 },
+  { name: 'Grand Pista', sales: 2800 },
+  { name: 'Mango Kulfi', sales: 2400 },
+  { name: 'Pista Kulfi', sales: 1900 },
+  { name: 'Mawa Kulfi', sales: 1400 },
+  { name: 'Gulkand Kulfi', sales: 1100 },
 ];
 
 export const franchiseStock = [
   { id: 1, name: 'Kashmiri Honey Kulfi', received: 200, sold: 140, left: 60, daysLeft: 3, status: 'amber' },
-  { id: 2, name: 'Chocobar', received: 150, sold: 80, left: 70, daysLeft: 5, status: 'green' },
-  { id: 3, name: 'Mango Cup', received: 100, sold: 98, left: 2, daysLeft: 0, status: 'red' },
-  { id: 4, name: 'Kesar Pista Kulfi', received: 80, sold: 30, left: 50, daysLeft: 8, status: 'green' },
-  { id: 5, name: 'Vanilla Family Pack', received: 40, sold: 35, left: 5, daysLeft: 1, status: 'red' },
+  { id: 2, name: 'Grand Pista', received: 150, sold: 80, left: 70, daysLeft: 5, status: 'green' },
+  { id: 3, name: 'Mango Kulfi', received: 100, sold: 98, left: 2, daysLeft: 0, status: 'red' },
+  { id: 4, name: 'Pista Kulfi', received: 80, sold: 30, left: 50, daysLeft: 8, status: 'green' },
+  { id: 5, name: 'Mawa Kulfi', received: 40, sold: 35, left: 5, daysLeft: 1, status: 'red' },
 ];
 
 export const districts = [
