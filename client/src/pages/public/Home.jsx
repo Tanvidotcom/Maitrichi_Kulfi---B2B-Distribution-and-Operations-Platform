@@ -1,29 +1,28 @@
 import React from 'react';
 import { t } from '../../lib/i18n';
 import { BUSINESS } from '../../config';
-import { categories } from '../../data/mock';
 import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
 import { Card, Badge, Button, StarRating } from '../../components/ui';
 
+// Icon shown on each category tile. A category that is not listed here gets the default icon.
 const categoryIcons = {
-  'Ice cream': '🍨', 'Cup': '🍧', 'Cone': '🍦', 'Choco bar': '🍫', 'Family pack': '🎁', 'Kulfi': '🥕',
-};
-
-const categoryImages = {
-  'Ice cream': 'https://images.unsplash.com/photo-1567206563114-c179706f7d57?w=400&h=250&fit=crop&auto=format',
-  'Cup': 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&h=250&fit=crop&auto=format',
-  'Cone': 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400&h=250&fit=crop&auto=format',
-  'Choco bar': 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=400&h=250&fit=crop&auto=format',
-  'Family pack': 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=250&fit=crop&auto=format',
-  'Kulfi': 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=400&h=250&fit=crop&auto=format',
+  'Ice cream': '🍨', 'Cup': '🍧', 'Cone': '🍦', 'Choco bar': '🍫', 'Family pack': '🎁', 'Kulfi': '🍨',
 };
 
 export default function Home({ lang, setPage, addToCart }) {
   const { products } = useProducts();
-  const bestseller = products[0];
   const { reviews } = useReviews();
   const initials = (n) => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+  // Featured product: the one marked "bestseller", otherwise the first product
+  const bestseller = products.find((p) => p.badge === 'bestseller') ?? products[0];
+
+  // Categories and their pictures come from the products themselves,
+  // so a new product with a new category appears here automatically.
+  const categories = [...new Set(products.map((p) => p.category))];
+  const categoryImage = (cat) => products.find((p) => p.category === cat)?.img;
+
   if (!bestseller) return <div className="page-enter p-16 text-center text-[#6b6680]">{t(lang, 'loading')}</div>;
 
   return (
@@ -64,15 +63,15 @@ export default function Home({ lang, setPage, addToCart }) {
           </div>
           <div className="relative">
             <div className="relative w-full max-w-sm mx-auto">
-              <img src="https://images.unsplash.com/photo-1567206563114-c179706f7d57?w=600&h=700&fit=crop&auto=format"
-                alt="Kulfi hero" className="w-full h-80 object-cover rounded-3xl shadow-2xl" />
+              <img src={bestseller.img} alt={bestseller.name}
+                className="w-full h-80 object-cover rounded-3xl shadow-2xl" />
               <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg p-3 flex items-center gap-3 border border-[#f0d6e8]">
                 <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#fce7f3]">
-                  <img src="https://images.unsplash.com/photo-1567206563114-c179706f7d57?w=80&h=80&fit=crop&auto=format" alt="" className="w-full h-full object-cover" />
+                  <img src={bestseller.img} alt="" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="text-xs font-800 text-[#1a1127]">Kashmiri Honey Kulfi</p>
-                  <p className="text-sm font-900 text-[#d63384]">₹40</p>
+                  <p className="text-xs font-800 text-[#1a1127]">{bestseller.name}</p>
+                  <p className="text-sm font-900 text-[#d63384]">₹{bestseller.price}</p>
                 </div>
                 <Badge color="pink">{t(lang, 'bestseller')}</Badge>
               </div>
@@ -102,7 +101,7 @@ export default function Home({ lang, setPage, addToCart }) {
             <div className="p-8 flex flex-col justify-center">
               <Badge color="pink">🏆 {t(lang, 'bestseller')}</Badge>
               <h3 className="mt-3 text-3xl font-900 text-[#1a1127]">{bestseller.name}</h3>
-              <p className="text-sm text-[#6b6680] font-600">{bestseller.nameMr}</p>
+              {bestseller.nameMr && <p className="text-sm text-[#6b6680] font-600">{bestseller.nameMr}</p>}
               <p className="mt-3 text-[#6b6680]">{bestseller.description}</p>
               <div className="mt-4 flex items-center gap-4">
                 <span className="text-3xl font-900 text-[#d63384]">₹{bestseller.price}</span>
@@ -110,31 +109,35 @@ export default function Home({ lang, setPage, addToCart }) {
               </div>
               <div className="mt-6 flex gap-3">
                 <Button onClick={() => { addToCart(bestseller); }} size="lg">{t(lang, 'addToCart')}</Button>
-                <Button onClick={() => setPage('product-detail-1')} variant="outline" size="lg">{t(lang, 'viewDetails')}</Button>
+                <Button onClick={() => setPage(`product-detail-${bestseller.id}`)} variant="outline" size="lg">{t(lang, 'viewDetails')}</Button>
               </div>
             </div>
           </div>
         </Card>
       </section>
 
-      {/* Categories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <h2 className="text-2xl font-900 text-[#1a1127] mb-6">{t(lang, 'categories')}</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {categories.map(cat => (
-            <button key={cat} onClick={() => setPage('products')}
-              className="group relative overflow-hidden rounded-2xl bg-white border border-[#f0d6e8] shadow-sm hover:shadow-md hover:border-[#f9a8d4] transition-all cursor-pointer">
-              <div className="bg-[#fff5f8]">
-                <img src={categoryImages[cat]} alt={cat} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div className="p-3 text-center">
-                <p className="text-xl">{categoryIcons[cat]}</p>
-                <p className="text-xs font-700 text-[#1a1127] mt-1">{cat}</p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      {/* Categories (shown only when there is more than one category) */}
+      {categories.length > 1 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <h2 className="text-2xl font-900 text-[#1a1127] mb-6">{t(lang, 'categories')}</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {categories.map(cat => (
+              <button key={cat} onClick={() => setPage('products')}
+                className="group relative overflow-hidden rounded-2xl bg-white border border-[#f0d6e8] shadow-sm hover:shadow-md hover:border-[#f9a8d4] transition-all cursor-pointer">
+                <div className="bg-[#fff5f8]">
+                  {categoryImage(cat)
+                    ? <img src={categoryImage(cat)} alt={cat} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300" />
+                    : <div className="w-full h-28" />}
+                </div>
+                <div className="p-3 text-center">
+                  <p className="text-xl">{categoryIcons[cat] ?? '🍨'}</p>
+                  <p className="text-xs font-700 text-[#1a1127] mt-1">{cat}</p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Reviews (from the database) */}
       {reviews.length > 0 && (

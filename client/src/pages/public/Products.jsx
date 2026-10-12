@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { t } from '../../lib/i18n';
-import { categories, flavours } from '../../data/mock';
 import { useProducts } from '../../lib/useProducts';
 import { Card, Badge, } from '../../components/ui';
 
 export default function Products({ lang, setPage, addToCart }) {
   const { products, loading } = useProducts();
+  const categories = [...new Set(products.map((p) => p.category))];
+  const flavours = [...new Set(products.map((p) => p.flavour))];
   const [search, setSearch] = useState('');
   const [selCat, setSelCat] = useState(null);
   const [selFlavour, setSelFlavour] = useState(null);
