@@ -103,3 +103,24 @@ body {
 input, textarea, select {
   font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
+/* ---------- Moving rows and strap (home page) ---------- */
+@keyframes marquee-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--dur, 30s) linear infinite;
+}
+.marquee-track.reverse { animation-name: marquee-right; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

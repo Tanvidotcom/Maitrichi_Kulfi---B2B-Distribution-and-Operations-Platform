@@ -4,11 +4,8 @@ import { BUSINESS } from '../../config';
 import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
 import { Card, Badge, Button, StarRating } from '../../components/ui';
+  import { Marquee, ProductRows } from '../../components/MovingRows';
 
-// Icon shown on each category tile. A category that is not listed here gets the default icon.
-const categoryIcons = {
-  'Ice cream': '🍨', 'Cup': '🍧', 'Cone': '🍦', 'Choco bar': '🍫', 'Family pack': '🎁', 'Kulfi': '🍨',
-};
 
 export default function Home({ lang, setPage, addToCart }) {
   const { products } = useProducts();
@@ -17,12 +14,6 @@ export default function Home({ lang, setPage, addToCart }) {
 
   // Featured product: the one marked "bestseller", otherwise the first product
   const bestseller = products.find((p) => p.badge === 'bestseller') ?? products[0];
-
-  // Categories and their pictures come from the products themselves,
-  // so a new product with a new category appears here automatically.
-  const categories = [...new Set(products.map((p) => p.category))];
-  const categoryImage = (cat) => products.find((p) => p.category === cat)?.img;
-
   if (!bestseller) return <div className="page-enter p-16 text-center text-[#6b6680]">{t(lang, 'loading')}</div>;
 
   return (
@@ -80,14 +71,16 @@ export default function Home({ lang, setPage, addToCart }) {
         </div>
       </section>
 
-      {/* Strip */}
-      <div className="bg-gradient-to-r from-[#d63384] to-[#f472b6] text-white py-3 overflow-hidden">
-        <div className="flex gap-16 animate-none">
-          <p className="text-sm font-700 text-center w-full tracking-wide">
-            ✨ {t(lang, 'since2021')} &nbsp;&nbsp;•&nbsp;&nbsp; 🧊 Fresh Daily Production &nbsp;&nbsp;•&nbsp;&nbsp; 🚛 Pan-Maharashtra Delivery &nbsp;&nbsp;•&nbsp;&nbsp; ✨ {t(lang, 'since2021')}
-          </p>
+              {/* Strip: moves from right to left */}
+        <div className="bg-gradient-to-r from-[#d63384] to-[#f472b6] text-white py-3">
+          <Marquee seconds={35}>
+            {[...Array(3)].flatMap((_, r) => [
+              `✨ ${t(lang, 'since2021')}`, '🧊 Fresh Daily Production', '🚛 Pan-Maharashtra Delivery',
+            ].map((text, k) => (
+              <span key={`${r}-${k}`} className="mx-8 whitespace-nowrap text-sm font-700 tracking-wide">{text}</span>
+            )))}
+          </Marquee>
         </div>
-      </div>
 
       {/* Bestseller highlight */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
@@ -116,28 +109,14 @@ export default function Home({ lang, setPage, addToCart }) {
         </Card>
       </section>
 
-      {/* Categories (shown only when there is more than one category) */}
-      {categories.length > 1 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <h2 className="text-2xl font-900 text-[#1a1127] mb-6">{t(lang, 'categories')}</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {categories.map(cat => (
-              <button key={cat} onClick={() => setPage('products')}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-[#f0d6e8] shadow-sm hover:shadow-md hover:border-[#f9a8d4] transition-all cursor-pointer">
-                <div className="bg-[#fff5f8]">
-                  {categoryImage(cat)
-                    ? <img src={categoryImage(cat)} alt={cat} className="w-full h-28 object-cover group-hover:scale-105 transition-transform duration-300" />
-                    : <div className="w-full h-28" />}
-                </div>
-                <div className="p-3 text-center">
-                  <p className="text-xl">{categoryIcons[cat] ?? '🍨'}</p>
-                  <p className="text-xs font-700 text-[#1a1127] mt-1">{cat}</p>
-                </div>
-              </button>
-            ))}
+              {/* Moving product rows */}
+        <section className="py-12 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-900 text-[#1a1127]">{t(lang, 'products')}</h2>
+            <Button onClick={() => setPage('products')} variant="ghost" size="sm">{t(lang, 'viewAll')} →</Button>
           </div>
+          <ProductRows products={products} setPage={setPage} />
         </section>
-      )}
 
       {/* Reviews (from the database) */}
       {reviews.length > 0 && (
