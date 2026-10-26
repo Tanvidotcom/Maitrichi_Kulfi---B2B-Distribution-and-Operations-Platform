@@ -4,8 +4,8 @@ import { BUSINESS } from '../../config';
 import { useReviews } from '../../lib/useReviews';
 import { useProducts } from '../../lib/useProducts';
 import { Card, Badge, Button, StarRating } from '../../components/ui';
-  import { Marquee, ProductRows } from '../../components/MovingRows';
-
+import { Marquee, ProductRows } from '../../components/MovingRows';
+import WalkingCow from '../../components/WalkingCow';
 
 export default function Home({ lang, setPage, addToCart }) {
   const { products } = useProducts();
@@ -26,7 +26,7 @@ export default function Home({ lang, setPage, addToCart }) {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <Badge color="pink">🎉 Baramati, Maharashtra</Badge>
+            <Badge color="pink"> Baramati, Maharashtra</Badge>
             <h1 className="mt-4 text-5xl sm:text-6xl font-900 text-[#1a1127] leading-[1.05]">
               {t(lang, 'tagline')}
             </h1>
@@ -52,21 +52,8 @@ export default function Home({ lang, setPage, addToCart }) {
               </div>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative w-full max-w-sm mx-auto">
-              <img src={bestseller.img} alt={bestseller.name}
-                className="w-full h-80 object-cover rounded-3xl shadow-2xl" />
-              <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg p-3 flex items-center gap-3 border border-[#f0d6e8]">
-                <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#fce7f3]">
-                  <img src={bestseller.img} alt="" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                  <p className="text-xs font-800 text-[#1a1127]">{bestseller.name}</p>
-                  <p className="text-sm font-900 text-[#d63384]">₹{bestseller.price}</p>
-                </div>
-                <Badge color="pink">{t(lang, 'bestseller')}</Badge>
-              </div>
-            </div>
+                    <div className="relative">
+            <WalkingCow />
           </div>
         </div>
       </section>
@@ -75,7 +62,7 @@ export default function Home({ lang, setPage, addToCart }) {
         <div className="bg-gradient-to-r from-[#d63384] to-[#f472b6] text-white py-3">
           <Marquee seconds={35}>
             {[...Array(3)].flatMap((_, r) => [
-              `✨ ${t(lang, 'since2021')}`, '🧊 Fresh Daily Production', '🚛 Pan-Maharashtra Delivery',
+              ` ${t(lang, 'since2021')}`, ' Fresh Daily Production', ' Pan-Maharashtra Delivery',
             ].map((text, k) => (
               <span key={`${r}-${k}`} className="mx-8 whitespace-nowrap text-sm font-700 tracking-wide">{text}</span>
             )))}
@@ -85,14 +72,14 @@ export default function Home({ lang, setPage, addToCart }) {
       {/* Bestseller highlight */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-900 text-[#1a1127]">⭐ {t(lang, 'bestseller')}</h2>
+          <h2 className="text-2xl font-900 text-[#1a1127]"> {t(lang, 'bestseller')}</h2>
           <Button onClick={() => setPage('products')} variant="ghost" size="sm">{t(lang, 'viewAll')} →</Button>
         </div>
         <Card className="overflow-hidden">
           <div className="grid md:grid-cols-2 gap-0">
             <img src={bestseller.img} alt={bestseller.name} className="w-full h-72 object-cover" />
             <div className="p-8 flex flex-col justify-center">
-              <Badge color="pink">🏆 {t(lang, 'bestseller')}</Badge>
+              <Badge color="pink"> {t(lang, 'bestseller')}</Badge>
               <h3 className="mt-3 text-3xl font-900 text-[#1a1127]">{bestseller.name}</h3>
               {bestseller.nameMr && <p className="text-sm text-[#6b6680] font-600">{bestseller.nameMr}</p>}
               <p className="mt-3 text-[#6b6680]">{bestseller.description}</p>
@@ -147,7 +134,7 @@ export default function Home({ lang, setPage, addToCart }) {
             <div className="w-20 h-20 rounded-2xl border-4 border-[#f9a8d4] flex items-center justify-center shrink-0 bg-white">
               <div className="text-center">
                 <p className="text-xs font-900 text-[#d63384] uppercase leading-tight">FSSAI</p>
-                <p className="text-[20px]">✅</p>
+                <p className="text-[20px]"></p>
                 <p className="text-xs font-700 text-[#6b6680]">Licensed</p>
               </div>
             </div>
