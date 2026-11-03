@@ -33,37 +33,42 @@ enum InquiryStatus {
 }
 
 model User {
-  id           Int           @id @default(autoincrement())
-  name         String
-  phone        String        @unique
-  email        String?
-  passwordHash String
-  role         Role          @default(USER)
-  business     String?
-  city         String?
-  type         AccountType?
-  status       AccountStatus @default(PENDING)
-  gst          String?
-  createdAt    DateTime      @default(now())
-  inquiries    Inquiry[]
+  id                Int                @id @default(autoincrement())
+  name              String
+  phone             String             @unique
+  email             String?
+  passwordHash      String
+  role              Role               @default(USER)
+  business          String?
+  city              String?
+  type              AccountType?
+  status            AccountStatus      @default(PENDING)
+  gst               String?
+  createdAt         DateTime           @default(now())
+  inquiries         Inquiry[]
+  dispatches        Dispatch[]
+  franchiseClosings FranchiseClosing[]
 }
 
 model Product {
-  id            Int           @id @default(autoincrement())
-  slug          String        @unique
-  name          String
-  nameMr        String
-  category      String
-  flavour       String
-  weight        String
-  price         Int
-  description   String
-  descriptionMr String
-  img           String
-  badge         String?
-  active        Boolean       @default(true)
-  stock         Stock?
-  items         InquiryItem[]
+  id                Int                @id @default(autoincrement())
+  slug              String             @unique
+  name              String
+  nameMr            String
+  category          String
+  flavour           String
+  weight            String
+  price             Int
+  description       String
+  descriptionMr     String
+  img               String
+  badge             String?
+  active            Boolean            @default(true)
+  stock             Stock?
+  items             InquiryItem[]
+  productionLogs    ProductionLog[]
+  dispatchItems     DispatchItem[]
+  franchiseClosings FranchiseClosing[]
 }
 
 model Stock {
@@ -84,25 +89,132 @@ model Review {
 }
 
 model Inquiry {
-  id        Int           @id @default(autoincrement())
-  userId    Int?
-  user      User?         @relation(fields: [userId], references: [id])
-  name      String
-  phone     String
-  city      String
-  message   String        @default("")
-  type      String        @default("Retailer")
-  status    InquiryStatus @default(NEW)
-  createdAt DateTime      @default(now())
-  items     InquiryItem[]
+  id         Int                @id @default(autoincrement())
+  userId     Int?
+  user       User?              @relation(fields: [userId], references: [id])
+  name       String
+  phone      String
+  city       String
+  message    String             @default("")
+  type       String             @default("Retailer")
+  status     InquiryStatus      @default(NEW)
+  createdAt  DateTime           @default(now())
+  items      InquiryItem[]
+  dispatches Dispatch[]
+  closings   FranchiseClosing[]
 }
 
 model InquiryItem {
-  id        Int     @id @default(autoincrement())
-  inquiryId Int
-  inquiry   Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
-  productId Int
-  product   Product @relation(fields: [productId], references: [id])
-  qty       Int
-  price     Int
+  id             Int                @id @default(autoincrement())
+  inquiryId      Int
+  inquiry        Inquiry            @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  productId      Int
+  product        Product            @relation(fields: [productId], references: [id])
+  qty            Int
+  price          Int
+  productionLogs ProductionLog[]
+  dispatchItems  DispatchItem[]
+  closings       FranchiseClosing[]
+}
+
+enum WorkerType {
+  OPERATOR
+  LABOURER
+}
+
+enum DispatchStatus {
+  CREATED
+  IN_TRANSIT
+  DELIVERED
+}
+
+model Worker {
+  id         Int          @id @default(autoincrement())
+  name       String
+  phone      String?
+  type       WorkerType
+  hourlyWage Int
+  active     Boolean      @default(true)
+  createdAt  DateTime     @default(now())
+  attendance Attendance[]
+}
+
+model Attendance {
+  id       Int      @id @default(autoincrement())
+  workerId Int
+  worker   Worker   @relation(fields: [workerId], references: [id])
+  date     DateTime @db.Date
+  present  Boolean  @default(true)
+  hours    Float    @default(0)
+
+  @@unique([workerId, date])
+}
+
+model ProductionLog {
+  id            Int          @id @default(autoincrement())
+  productId     Int
+  product       Product      @relation(fields: [productId], references: [id])
+  qty           Int
+  supervisor    String?
+  note          String       @default("")
+  createdAt     DateTime     @default(now())
+  inquiryItem   InquiryItem? @relation(fields: [inquiryItemId], references: [id])
+  inquiryItemId Int?
+}
+
+model Dispatch {
+  id            Int            @id @default(autoincrement())
+  destination   String
+  driver        String
+  vehicle       String
+  distributorId Int?
+  distributor   User?          @relation(fields: [distributorId], references: [id])
+  status        DispatchStatus @default(CREATED)
+  received      Int?
+  damaged       Int?
+  cashCollected Int?
+  createdAt     DateTime       @default(now())
+  dispatchedAt  DateTime?
+  deliveredAt   DateTime?
+  items         DispatchItem[]
+  inquiry       Inquiry?       @relation(fields: [inquiryId], references: [id])
+  inquiryId     Int?
+}
+
+model DispatchItem {
+  id            Int          @id @default(autoincrement())
+  dispatchId    Int
+  dispatch      Dispatch     @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  productId     Int
+  product       Product      @relation(fields: [productId], references: [id])
+  qty           Int
+  price         Int
+  inquiryItem   InquiryItem? @relation(fields: [inquiryItemId], references: [id])
+  inquiryItemId Int?
+}
+
+model FranchiseClosing {
+  id            Int          @id @default(autoincrement())
+  userId        Int
+  user          User         @relation(fields: [userId], references: [id])
+  productId     Int
+  product       Product      @relation(fields: [productId], references: [id])
+  date          DateTime     @db.Date
+  received      Int          @default(0)
+  sold          Int          @default(0)
+  leftQty       Int          @default(0)
+  inquiry       Inquiry?     @relation(fields: [inquiryId], references: [id])
+  inquiryId     Int?
+  inquiryItem   InquiryItem? @relation(fields: [inquiryItemId], references: [id])
+  inquiryItemId Int?
+
+  @@unique([userId, productId, date])
+}
+
+model Expense {
+  id       Int      @id @default(autoincrement())
+  date     DateTime @db.Date
+  category String
+  amount   Int
+  note     String   @default("")
 }
