@@ -12,6 +12,7 @@ import reviewRoutes from './routes/reviews.js'
 import userRoutes from './routes/users.js'
 import stockRoutes from './routes/stock.js'
 import dispatchRoutes from './routes/dispatch.js'
+import workerRoutes from './routes/workers.js'
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is missing. Add it to server/.env (see example.env).')
@@ -33,6 +34,7 @@ app.use('/api/reviews', reviewRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/stock', stockRoutes)
 app.use('/api/dispatch', dispatchRoutes)
+app.use('/api/workers', workerRoutes)
 
 // Unknown /api routes -> JSON 404
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }))
