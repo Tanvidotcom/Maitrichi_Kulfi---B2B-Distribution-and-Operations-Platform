@@ -9,6 +9,7 @@ import authRoutes from './routes/auth.js'
 import productRoutes from './routes/products.js'
 import inquiryRoutes from './routes/inquiries.js'
 import reviewRoutes from './routes/reviews.js'
+import userRoutes from './routes/users.js'
 import stockRoutes from './routes/stock.js'
 
 if (!process.env.JWT_SECRET) {
@@ -28,6 +29,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
 app.use('/api/inquiries', inquiryRoutes)
 app.use('/api/reviews', reviewRoutes)
+app.use('/api/users', userRoutes)
 app.use('/api/stock', stockRoutes)
 
 // Unknown /api routes -> JSON 404
