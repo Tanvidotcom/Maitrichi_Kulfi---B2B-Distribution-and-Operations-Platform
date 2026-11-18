@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { z } from 'zod'
+import bcrypt from 'bcryptjs'
 import { prisma } from '../lib/prisma.js'
 import { requireRole } from '../middleware/auth.js'
 
@@ -52,6 +53,38 @@ router.patch('/:id/status', requireRole('ADMIN', 'MANAGER'), async (req, res) =>
     select: safeFields,
   })
   res.json(updated)
+})
+
+const franchiseSchema = z.object({
+  name: z.string().trim().min(2, 'Please enter the name'),
+  phone: z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
+  business: z.string().trim().min(2, 'Please enter the franchise name'),
+  city: z.string().trim().min(2, 'Please enter the city'),
+})
+
+// ADMIN only: create a login for a franchise owner. It is approved straight away.
+router.post('/franchise', requireRole('ADMIN'), async (req, res) => {
+  const parsed = franchiseSchema.safeParse(req.body)
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0].message })
+  const d = parsed.data
+
+  const exists = await prisma.user.findUnique({ where: { phone: d.phone } })
+  if (exists) return res.status(409).json({ error: 'This phone number is already registered' })
+
+  const created = await prisma.user.create({
+    data: {
+      name: d.name,
+      phone: d.phone,
+      passwordHash: await bcrypt.hash(d.password, 10),
+      role: 'FRANCHISE',
+      status: 'APPROVED',
+      business: d.business,
+      city: d.city,
+    },
+    select: safeFields,
+  })
+  res.status(201).json({ ...created, role: 'FRANCHISE' })
 })
 
 export default router
