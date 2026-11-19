@@ -23,6 +23,7 @@ import Dispatch from './pages/admin/Dispatch';
 import Stock from './pages/admin/Stock';
 import Workers from './pages/admin/Workers';
 import Reports from './pages/admin/Reports';
+import Franchises from './pages/admin/Franchises';
 
 import FranchiseDash from './pages/franchise/FranchiseDash';
 import DailyClosing from './pages/franchise/DailyClosing';
@@ -81,6 +82,10 @@ export default function App() {
   const renderPage = () => {
     // Admin / Manager pages
     if (isAdminPanel) {
+      const viewMatch = page.match(/^admin-franchise-(\d+)$/);
+if (viewMatch && role === 'Admin') {
+  return <FranchiseDash franchiseId={Number(viewMatch[1])} onBack={() => navigateTo('admin-franchises')} />;
+}
       switch (page) {
         case 'admin-dashboard': return <AdminDashboard role={role} />;
         case 'admin-products': return <AdminProducts role={role} />;
@@ -91,7 +96,7 @@ export default function App() {
         case 'admin-stock': return <Stock />;
         case 'admin-workers': return <Workers role={role} />;
         case 'admin-reports': return <Reports />;
-        case 'franchise-dashboard': return <FranchiseDash isAdminView />;
+        case 'admin-franchises': return role === 'Admin' ? <Franchises setPage={navigateTo} /> : <AdminDashboard role={role} />;
         default: return <AdminDashboard role={role} />;
       }
     }

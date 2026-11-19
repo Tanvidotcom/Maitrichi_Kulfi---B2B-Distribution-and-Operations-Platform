@@ -13,6 +13,7 @@ import userRoutes from './routes/users.js'
 import stockRoutes from './routes/stock.js'
 import dispatchRoutes from './routes/dispatch.js'
 import franchiseRoutes from './routes/franchise.js'
+import franchiseViewRoutes from './routes/franchiseView.js'
 import workerRoutes from './routes/workers.js'
 import reportRoutes from './routes/reports.js'
 
@@ -37,6 +38,7 @@ app.use('/api/users', userRoutes)
 app.use('/api/stock', stockRoutes)
 app.use('/api/dispatch', dispatchRoutes)
 app.use('/api/franchise', franchiseRoutes)
+app.use('/api/franchise-view', franchiseViewRoutes)
 app.use('/api/workers', workerRoutes)
 app.use('/api/reports', reportRoutes)
 
