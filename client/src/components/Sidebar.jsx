@@ -21,11 +21,14 @@ const franchiseNav = [
 
 export default function Sidebar({ currentPage, setPage, role, onLogout }) {
   const { user } = useAuth();
-const nav = role === 'Franchise' ? franchiseNav : adminNav.filter(i => !i.adminOnly || role === 'Admin');
+  const nav = role === 'Franchise' ? franchiseNav : adminNav.filter(i => !i.adminOnly || role === 'Admin');
+
+  const isActive = (key) =>
+    currentPage === key || (key === 'admin-franchises' && currentPage.startsWith('admin-franchise-'));
 
   return (
-    <aside className="w-60 shrink-0 bg-white border-r border-[#f0d6e8] min-h-screen flex flex-col">
-      <div className="p-4 border-b border-[#f0d6e8]">
+    <aside className="w-full md:w-60 md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-[#f0d6e8] md:min-h-screen flex flex-col">
+      <div className="hidden md:block p-4 border-b border-[#f0d6e8]">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#d63384] to-[#f472b6] flex items-center justify-center text-white font-900 text-sm">मै</div>
           <div>
@@ -35,31 +38,33 @@ const nav = role === 'Franchise' ? franchiseNav : adminNav.filter(i => !i.adminO
         </div>
       </div>
 
-      <nav className="flex-1 p-3 flex flex-col gap-1">
+      <nav className="md:flex-1 p-2 md:p-3 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-visible">
         {nav.map(item => (
           <button key={item.key} onClick={() => setPage(item.key)}
-            className={`sidebar-link text-left ${currentPage === item.key || (item.key === 'admin-franchises' && currentPage.startsWith('admin-franchise-')) ? 'active' : ''}`}>            <span className="text-base">{item.icon}</span>
+            className={`sidebar-link text-left shrink-0 whitespace-nowrap ${isActive(item.key) ? 'active' : ''}`}>
+            <span className="text-base">{item.icon}</span>
             <span>{item.label}</span>
           </button>
         ))}
 
-        <div className="my-2 border-t border-[#f0d6e8]" />
+        <div className="hidden md:block my-2 border-t border-[#f0d6e8]" />
 
         <button onClick={() => setPage('home')}
-          className="sidebar-link text-left text-[#d63384] font-700 hover:bg-[#fff5f8]">
+          className="sidebar-link text-left shrink-0 whitespace-nowrap text-[#d63384] font-700 hover:bg-[#fff5f8]">
           <span className="text-base">🌐</span>
           <span>View Public Store</span>
         </button>
       </nav>
 
-      <div className="p-4 border-t border-[#f0d6e8] flex flex-col gap-3">
+      <div className="hidden md:flex p-4 border-t border-[#f0d6e8] flex-col gap-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-[#fce7f3] flex items-center justify-center text-[#d63384] font-700 text-sm">
               {role === 'Admin' ? 'A' : role === 'Manager' ? 'M' : 'F'}
             </div>
             <div>
-                <p className="text-xs font-700 text-[#1a1127]">{user?.name ?? role}</p>              <p className="text-[10px] text-[#6b6680]">{role}</p>
+              <p className="text-xs font-700 text-[#1a1127]">{user?.name ?? role}</p>
+              <p className="text-[10px] text-[#6b6680]">{role}</p>
             </div>
           </div>
         </div>
@@ -75,4 +80,3 @@ const nav = role === 'Franchise' ? franchiseNav : adminNav.filter(i => !i.adminO
     </aside>
   );
 }
-
