@@ -41,6 +41,16 @@ export default function FranchiseDash({ franchiseId, onBack }) {
     { label: 'Stock Value', value: rupees(t.stockValue), icon: '🧊' },
   ];
 
+    // Products that have sales, soonest stock-out first.
+  const predictions = data.products
+    .filter((p) => p.daysLeft !== null)
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+  const tones = {
+    red: 'bg-red-50 text-red-700 border-red-200',
+    amber: 'bg-amber-50 text-amber-700 border-amber-200',
+    green: 'bg-green-50 text-green-700 border-green-200',
+  };
+
   return (
     <div className="page-enter p-6 space-y-6">
       {isAdminView && (
@@ -87,6 +97,39 @@ export default function FranchiseDash({ franchiseId, onBack }) {
         ))}
       </div>
 
+
+            {predictions.length > 0 && (
+        <Card className="p-5 bg-gradient-to-r from-[#fff5f8] to-white">
+          <p className="font-800 text-[#1a1127]">⏳ Stock-out Prediction</p>
+          <p className="text-xs text-[#6b6680] mb-3">
+            Simple placeholder estimate: average sold per saved day over the last {days} days. It will improve once real sales history exists.
+            Delivery time and franchise price terms are not decided yet, so they are not used.
+          </p>
+          <div className="space-y-2">
+            {predictions.map((p) => {
+              const level = p.leftQty === 0 || p.daysLeft <= 1 ? 'red' : p.daysLeft <= 4 ? 'amber' : 'green';
+              const when =
+                p.leftQty === 0
+                  ? 'Out of stock now'
+                  : p.daysLeft === 0
+                  ? 'Will run out in less than 1 day'
+                  : `Will run out in about ${p.daysLeft} day${p.daysLeft > 1 ? 's' : ''}`;
+              return (
+                <div key={p.productId} className={`px-4 py-3 rounded-xl border text-sm flex flex-wrap items-center justify-between gap-2 ${tones[level]}`}>
+                  <span className="font-800">{p.name}</span>
+                  <span>{when} · sells ~{p.avgDailySold}/day · {p.leftQty} left</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-xs text-[#6b6680] mt-3">
+            {isAdminView
+              ? 'Plan the next dispatch for the red and amber products before they run out.'
+              : 'Ask for a new dispatch for the red and amber products before they run out.'}
+          </p>
+        </Card>
+      )}
+      
       {data.products.length === 0 ? (
         <Card className="p-6 text-center text-[#6b6680]">
           No daily closing saved in the last {days} days{isAdminView ? '.' : '. Save one on the Daily Closing page.'}

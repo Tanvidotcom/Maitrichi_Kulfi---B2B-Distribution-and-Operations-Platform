@@ -40,9 +40,11 @@ async function buildDashboard(userId, days) {
       sold: 0,
       leftQty: 0,
       lastDate: null,
+      daysSaved: 0,
     }
     p.received += r.received
     p.sold += r.sold
+    p.daysSaved += 1
     p.leftQty = r.leftQty
     p.lastDate = dayString(r.date)
     perProduct.set(r.productId, p)
@@ -56,11 +58,18 @@ async function buildDashboard(userId, days) {
     perDay.set(key, d)
   }
 
-  const products = [...perProduct.values()].map((p) => ({
-    ...p,
-    salesValue: p.sold * p.price,
-    stockValue: p.leftQty * p.price,
-  }))
+    const products = [...perProduct.values()].map((p) => {
+    // Simple placeholder: average sold per SAVED day, not per calendar day.
+    const avgDailySold = p.daysSaved ? p.sold / p.daysSaved : 0
+    return {
+      ...p,
+      salesValue: p.sold * p.price,
+      stockValue: p.leftQty * p.price,
+      avgDailySold: Math.round(avgDailySold * 10) / 10,
+      // Whole days of stock left. null = no sales yet, so we can't predict.
+      daysLeft: avgDailySold > 0 ? Math.floor(p.leftQty / avgDailySold) : null,
+    }
+  })
 
   const totals = products.reduce(
     (t, p) => ({
