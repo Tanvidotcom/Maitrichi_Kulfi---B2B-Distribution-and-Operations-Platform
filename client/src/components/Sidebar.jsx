@@ -1,4 +1,5 @@
 import React from 'react';
+import { useAuth } from '../lib/AuthContext';
 
 const adminNav = [
   { key: 'admin-dashboard', icon: '📊', label: 'Dashboard' },
@@ -6,6 +7,7 @@ const adminNav = [
   { key: 'admin-users', icon: '👥', label: 'Users' },
   { key: 'admin-inquiries', icon: '📬', label: 'Inquiries' },
   { key: 'admin-distributors', icon: '🚛', label: 'Distributors' },
+  { key: 'admin-franchises', icon: '🏪', label: 'Franchises', adminOnly: true },
   { key: 'admin-dispatch', icon: '📦', label: 'Dispatch' },
   { key: 'admin-stock', icon: '🏭', label: 'Stock & Production' },
   { key: 'admin-workers', icon: '👷', label: 'Workers' },
@@ -18,7 +20,8 @@ const franchiseNav = [
 ];
 
 export default function Sidebar({ currentPage, setPage, role, onLogout }) {
-  const nav = role === 'Franchise' ? franchiseNav : adminNav;
+  const { user } = useAuth();
+const nav = role === 'Franchise' ? franchiseNav : adminNav.filter(i => !i.adminOnly || role === 'Admin');
 
   return (
     <aside className="w-60 shrink-0 bg-white border-r border-[#f0d6e8] min-h-screen flex flex-col">
@@ -35,8 +38,7 @@ export default function Sidebar({ currentPage, setPage, role, onLogout }) {
       <nav className="flex-1 p-3 flex flex-col gap-1">
         {nav.map(item => (
           <button key={item.key} onClick={() => setPage(item.key)}
-            className={`sidebar-link text-left ${currentPage === item.key ? 'active' : ''}`}>
-            <span className="text-base">{item.icon}</span>
+            className={`sidebar-link text-left ${currentPage === item.key || (item.key === 'admin-franchises' && currentPage.startsWith('admin-franchise-')) ? 'active' : ''}`}>            <span className="text-base">{item.icon}</span>
             <span>{item.label}</span>
           </button>
         ))}
@@ -57,8 +59,7 @@ export default function Sidebar({ currentPage, setPage, role, onLogout }) {
               {role === 'Admin' ? 'A' : role === 'Manager' ? 'M' : 'F'}
             </div>
             <div>
-              <p className="text-xs font-700 text-[#1a1127]">{role === 'Admin' ? 'Sanjay Kulkarni' : role === 'Manager' ? 'Priyanka Mane' : 'Vijay Distributor'}</p>
-              <p className="text-[10px] text-[#6b6680]">{role}</p>
+                <p className="text-xs font-700 text-[#1a1127]">{user?.name ?? role}</p>              <p className="text-[10px] text-[#6b6680]">{role}</p>
             </div>
           </div>
         </div>
