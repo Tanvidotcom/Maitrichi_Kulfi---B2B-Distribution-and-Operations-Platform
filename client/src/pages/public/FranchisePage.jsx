@@ -6,14 +6,27 @@ import { Card, Button, Input, Textarea } from '../../components/ui';
 export default function FranchisePage({ lang }) {
   const [form, setForm] = useState({ name: '', phone: '', city: '', message: '' });
   const [state, setState] = useState('form');
+  const [error, setError] = useState('');
   const set = (k) => (v) => setForm(f => ({ ...f, [k]: v }));
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setState('loading');
-    setTimeout(() => setState('success'), 1200);
-  };
-
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  setError('');
+  setState('loading');
+  try {
+    const res = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form, type: 'Franchise' }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Could not send. Please try again.');
+    setState('success');
+  } catch (err) {
+    setError(err.message);
+    setState('form');
+  }
+};
   const benefits = [
     { icon: '🏭', title: 'Factory Supply', desc: 'Direct supply from our Baramati production unit. Always fresh, always on time.' },
     { icon: '📦', title: 'Cold Chain Logistics', desc: 'We manage dispatch and cold-chain delivery to your location.' },
@@ -84,7 +97,7 @@ export default function FranchisePage({ lang }) {
                 <div className="text-5xl mb-4">🎉</div>
                 <h3 className="text-xl font-800 text-[#1a1127]">Inquiry Received!</h3>
                 <p className="text-[#6b6680] mt-2 text-sm">Thank you, {form.name}! Our franchise team will call you on {form.phone} within 48 hours.</p>
-                <Button onClick={() => setState('form')} variant="outline" className="mt-4">Send Another</Button>
+                <Button onClick={() => { setForm({ name: '', phone: '', city: '', message: '' }); setState('form'); }} variant="outline" className="mt-4">Send Another</Button>
               </Card>
             ) : (
               <Card className="p-6">
@@ -93,6 +106,7 @@ export default function FranchisePage({ lang }) {
                   <Input label={t(lang, 'phone')} value={form.phone} onChange={set('phone')} placeholder="9876543210" type="tel" required />
                   <Input label={t(lang, 'city')} value={form.city} onChange={set('city')} placeholder="Which city / district?" required />
                   <Textarea label={t(lang, 'message')} value={form.message} onChange={set('message')} placeholder="Tell us about your current business, storage capacity, target area…" rows={4} />
+                  {error && <p className="text-sm font-700 text-red-600">{error}</p>}
                   <Button type="submit" size="lg" className="w-full" disabled={state === 'loading'}>
                     {state === 'loading' ? '⏳ Sending…' : t(lang, 'sendInquiry')}
                   </Button>
