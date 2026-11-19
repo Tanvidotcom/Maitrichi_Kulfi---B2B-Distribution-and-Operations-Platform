@@ -148,9 +148,9 @@ if (viewMatch && role === 'Admin') {
       />
 
       {hasSidebar ? (
-        <div className="flex flex-1">
+        <div className="flex flex-col md:flex-row flex-1">
           <Sidebar currentPage={page} setPage={navigateTo} role={role} onLogout={handleLogout} />
-          <main className="flex-1 overflow-auto bg-[#fafafa]">
+          <main className="flex-1 min-w-0 overflow-auto bg-[#fafafa]">
             {renderPage()}
           </main>
         </div>
