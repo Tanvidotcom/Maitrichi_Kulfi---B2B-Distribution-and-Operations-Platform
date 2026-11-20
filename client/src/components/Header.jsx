@@ -23,9 +23,7 @@ export default function Header({ lang, setLang, role, currentPage, setPage, cart
           {/* Logo */}
           <button onClick={() => setPage(isAdminRoute ? 'admin-dashboard' : isFranchise ? 'franchise-dashboard' : 'home')}
             className="flex items-center gap-3 cursor-pointer select-none">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#d63384] to-[#f472b6] flex items-center justify-center text-white font-900 text-lg shadow-md">
-              मै
-            </div>
+            <img src="/logo.png" alt="Maitrichi Kulfi" className="w-10 h-10 rounded-full object-cover shadow-md shrink-0" />
             <div className="hidden sm:block">
               <p className="text-base font-900 text-[#1a1127] leading-tight">Maitrichi Kulfi</p>
               <p className="text-[10px] text-[#d63384] font-700 uppercase tracking-widest">माईत्रीची कुल्फी</p>
