@@ -26,7 +26,7 @@ export default function Header({ lang, setLang, role, currentPage, setPage, cart
             <img src="/logo.png" alt="Maitrichi Kulfi" className="w-10 h-10 rounded-full object-cover shadow-md shrink-0" />
             <div className="hidden sm:block">
               <p className="text-base font-900 text-[#1a1127] leading-tight">Maitrichi Kulfi</p>
-              <p className="text-[10px] text-[#d63384] font-700 uppercase tracking-widest">माईत्रीची कुल्फी</p>
+              <p className="text-[10px] text-[#d63384] font-700 uppercase tracking-widest">मैत्रिची कुल्फी</p>
             </div>
           </button>
 

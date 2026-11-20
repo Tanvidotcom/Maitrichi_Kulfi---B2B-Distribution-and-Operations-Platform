@@ -28,8 +28,7 @@ import Franchises from './pages/admin/Franchises';
 import FranchiseDash from './pages/franchise/FranchiseDash';
 import DailyClosing from './pages/franchise/DailyClosing';
 
-const PHASE2_PAGES = ['franchise-dashboard', 'franchise-closing'];
-
+const PHASE2_PAGES = [];
 // The design uses page names like 'product-detail-3'. These two helpers map them to real URLs.
 const pageToPath = (p) => (p === 'home' ? '/' : '/' + p.replace(/^product-detail-/, 'product/'));
 const pathToPage = (path) =>

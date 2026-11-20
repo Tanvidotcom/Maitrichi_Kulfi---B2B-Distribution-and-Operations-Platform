@@ -31,7 +31,7 @@ export default function FranchisePage({ lang }) {
     { icon: '🏭', title: 'Factory Supply', desc: 'Direct supply from our Baramati production unit. Always fresh, always on time.' },
     { icon: '📦', title: 'Cold Chain Logistics', desc: 'We manage dispatch and cold-chain delivery to your location.' },
     { icon: '💰', title: 'Attractive Margins', desc: 'Competitive wholesale pricing with volume-based bonuses for top performers.' },
-    { icon: '📊', title: 'Digital Tools', desc: 'Stock tracking dashboard, daily closing, and auto-reorder suggestions. (Phase 2)' },
+    { icon: '📊', title: 'Digital Tools', desc: 'Stock tracking dashboard, daily closing, and stock-out predictions.' },
     { icon: '🎓', title: 'Training Support', desc: 'Onboarding, product knowledge, and sales strategy support from our team.' },
     { icon: '📣', title: 'Co-marketing', desc: 'Shared social media promotions and local advertising support.' },
   ];

@@ -39,7 +39,7 @@ export const t = (lang, key) => {
     retailer: { en: 'Retailer', mr: 'किरकोळ विक्रेता' },
     submit: { en: 'Submit', mr: 'पाठवा' },
     message: { en: 'Message', mr: 'संदेश' },
-    franchiseTitle: { en: 'Franchise with Maitrichi Kulfi', mr: 'माईत्रीची कुल्फी फ्रँचायझी' },
+    franchiseTitle: { en: 'Franchise with Maitrichi Kulfi', mr: 'मैत्रिची कुल्फी फ्रँचायझी' },
     contactTitle: { en: 'Contact & Outlets', mr: 'संपर्क आणि आउटलेट' },
     districtsServed: { en: 'Districts Served', mr: 'सेवा देणारे जिल्हे' },
     viewAll: { en: 'View All', mr: 'सर्व पहा' },
