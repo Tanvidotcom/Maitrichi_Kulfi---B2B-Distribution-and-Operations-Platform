@@ -32,7 +32,7 @@ export default function Footer({ lang, setPage }) {
         {/* Brand */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#d63384] to-[#f472b6] flex items-center justify-center text-white font-900 text-lg">मै</div>
+            <img src="/logo.png" alt="Maitrichi Kulfi" className="w-11 h-11 rounded-full object-cover shrink-0" />
             <div>
               <p className="font-900 leading-tight">Maitrichi Kulfi</p>
               <p className="text-xs text-[#f9a8d4]">माईत्रीची कुल्फी</p>

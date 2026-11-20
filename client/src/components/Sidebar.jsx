@@ -30,8 +30,7 @@ export default function Sidebar({ currentPage, setPage, role, onLogout }) {
     <aside className="w-full md:w-60 md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-[#f0d6e8] md:min-h-screen flex flex-col">
       <div className="hidden md:block p-4 border-b border-[#f0d6e8]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#d63384] to-[#f472b6] flex items-center justify-center text-white font-900 text-sm">मै</div>
-          <div>
+            <img src="/logo.png" alt="Maitrichi Kulfi" className="w-9 h-9 rounded-full object-cover shrink-0" />          <div>
             <p className="text-sm font-800 text-[#1a1127]">Maitrichi Kulfi</p>
             <p className="text-[10px] text-[#d63384] font-700">{role === 'Franchise' ? 'Franchise Panel' : role === 'Admin' ? 'Admin Panel' : 'Manager Panel'}</p>
           </div>
