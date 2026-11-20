@@ -35,7 +35,7 @@ export default function Footer({ lang, setPage }) {
             <img src="/logo.png" alt="Maitrichi Kulfi" className="w-11 h-11 rounded-full object-cover shrink-0" />
             <div>
               <p className="font-900 leading-tight">Maitrichi Kulfi</p>
-              <p className="text-xs text-[#f9a8d4]">माईत्रीची कुल्फी</p>
+              <p className="text-xs text-[#f9a8d4]">मैत्रिची कुल्फी</p>
             </div>
           </div>
           <p className="text-sm text-white/60 leading-relaxed">{t(lang, 'footerAbout')}</p>

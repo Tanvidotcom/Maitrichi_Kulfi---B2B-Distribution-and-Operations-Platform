@@ -1,4 +1,4 @@
-# Maitrichi Kulfi (माईत्रीची कुल्फी)
+# Maitrichi Kulfi (मैत्रिची कुल्फी)
 
 A full-stack web application for **Maitrichi Kulfi**, featuring a public product catalog, interactive cart with direct WhatsApp order inquiries, and an admin/manager management dashboard for products, inventory, users, and inquiries.
 
