@@ -27,6 +27,7 @@ import Franchises from './pages/admin/Franchises';
 
 import FranchiseDash from './pages/franchise/FranchiseDash';
 import DailyClosing from './pages/franchise/DailyClosing';
+import FloatingIcecreams from './components/FloatingIcecreams';
 
 const PHASE2_PAGES = [];
 // The design uses page names like 'product-detail-3'. These two helpers map them to real URLs.
@@ -131,7 +132,8 @@ if (viewMatch && role === 'Admin') {
   if (loading) return <div className="min-h-screen flex items-center justify-center text-[#6b6680]">Loading…</div>;
 
   return (
-    <div className="min-h-screen bg-[#fff5f8] flex flex-col">
+    <div className="isolate min-h-screen bg-[#fff3ea] flex flex-col">
+      <FloatingIcecreams />
       {/* Phase 2 banner */}
       {isPhase2 && (
         <div className="phase2-banner">

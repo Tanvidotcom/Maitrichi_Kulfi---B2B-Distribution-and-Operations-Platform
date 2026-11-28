@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @theme inline {
@@ -13,7 +13,7 @@
   --color-pink-800: #9d174d;
   --color-pink-900: #831843;
 
-  --font-sans: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-sans: 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-devanagari: 'Noto Sans Devanagari', sans-serif;
 
   --color-brand: #d63384;
@@ -36,12 +36,12 @@
 }
 
 html {
-  font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #fff5f8;
+  background-color: #fff3ea;
   color: #1a1127;
   -webkit-font-smoothing: antialiased;
 }
@@ -101,7 +101,7 @@ body {
 }
 
 input, textarea, select {
-  font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Poppins', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
 /* ---------- Moving rows and strap (home page) ---------- */
 @keyframes marquee-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
@@ -172,4 +172,79 @@ input, textarea, select {
 @media (prefers-reduced-motion: reduce) {
   .cow-walk, .cow-leg-left, .cow-leg-right, .cow-shadow { animation: none; }
   .cow-walk, .cow-shadow { transform: translateX(-50%); }
+}
+/* ---------- Floating ice creams (website background) ---------- */
+@keyframes icecream-float {
+  0%, 100% { transform: translateY(0)     rotate(var(--tilt, 0deg)); }
+  50%      { transform: translateY(-18px) rotate(calc(var(--tilt, 0deg) + 6deg)); }
+}
+.floating-icecream {
+  animation: icecream-float var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-icecream { animation: none; transform: rotate(var(--tilt, 0deg)); }
+}
+
+/* ---------- Home page hero: text style ---------- */
+/* Heading: heavy rounded font, dark red */
+.hero-title {
+  font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+  font-weight: 800;
+  color: #9d1638;
+  line-height: 1.05;
+}
+/* Sentence under the heading: clean round sans, almost black */
+.hero-text {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+  font-weight: 400;
+  color: #19110e;
+  line-height: 1.6;
+}
+/* The two hero buttons: same rounded font, dark red, softer corners */
+.hero-btn {
+  font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+.hero-btn-fill { background: #9d1638; color: #ffffff; }
+.hero-btn-fill:hover { background: #7e1230; }
+.hero-btn-outline { background: transparent; border-color: #9d1638; color: #9d1638; }
+.hero-btn-outline:hover { background: rgba(157, 22, 56, 0.08); }
+/* Numbers under the buttons (6 / 14 / 2021) */
+.hero-stat {
+  font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+  font-weight: 700;
+  color: #9d1638;
+}
+
+/* ---------- Same fonts across the whole website ---------- */
+/* Body text = Poppins (set above). Headings and bold numbers = Baloo 2. */
+
+/* The site already used these weight names (font-700, font-800 ...) but they were never defined,
+   so all text showed in normal weight. Now they work as intended. */
+.font-500 { font-weight: 500; }
+.font-600 { font-weight: 600; }
+.font-700 { font-weight: 700; }
+.font-800 { font-weight: 800; }
+.font-900 { font-weight: 800; } /* the heaviest weight of Baloo 2 */
+
+h1, h2, h3, h4,
+.font-800, .font-900 {
+  font-family: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* ---------- Spinning pink star (Customer Reviews heading) ---------- */
+@keyframes star-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.review-star {
+  animation: star-spin 4s linear infinite;
+  transform-origin: 50% 55%; /* the middle of the star */
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-star { animation: none; }
 }
