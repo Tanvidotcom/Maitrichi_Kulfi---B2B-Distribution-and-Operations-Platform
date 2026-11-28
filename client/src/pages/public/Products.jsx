@@ -57,7 +57,7 @@ export default function Products({ lang, setPage, addToCart }) {
   const mr = lang === 'mr';
 
   return (
-    <div className="page-enter bg-[#fff5f8]">
+    <div className="page-enter">
       {/* Hero: kulfi photo on the right fading into blush, title and search on the left */}
       <section className="relative overflow-hidden">
         <img
@@ -67,7 +67,7 @@ export default function Products({ lang, setPage, addToCart }) {
           className="absolute inset-y-0 right-0 w-full md:w-3/5 h-full object-cover"
           style={{ WebkitMaskImage: 'linear-gradient(to right, transparent, #000 55%)', maskImage: 'linear-gradient(to right, transparent, #000 55%)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#fff5f8] via-[#fff5f8]/90 to-[#fce7f3]/20 md:via-[#fff5f8]/60" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#fff3ea] via-[#fff3ea]/90 to-[#fce7f3]/20 md:via-[#fff3ea]/60" aria-hidden="true" />
         <div className="absolute -top-20 -left-16 w-80 h-80 bg-[#f9a8d4]/40 rounded-full blur-3xl" aria-hidden="true" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 grid md:grid-cols-[1fr_auto] gap-8 items-center">
@@ -102,7 +102,7 @@ export default function Products({ lang, setPage, addToCart }) {
           <img src={D('kulfi-brass')} alt="" className="absolute -left-32 top-10 w-[36rem] h-[36rem] rounded-full object-cover blur-3xl opacity-60" />
           <img src={D('gulkand-honey')} alt="" className="absolute -right-32 top-[30%] w-[36rem] h-[36rem] rounded-full object-cover blur-3xl opacity-60" />
           <img src={D('pista-tray')} alt="" className="absolute left-1/3 bottom-0 w-[30rem] h-[30rem] rounded-full object-cover blur-3xl opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#fff5f8] via-transparent to-[#fff5f8]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#fff3ea] via-transparent to-[#fff3ea]" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8">

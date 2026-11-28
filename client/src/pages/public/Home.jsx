@@ -19,35 +19,31 @@ export default function Home({ lang, setPage, addToCart }) {
   return (
     <div className="page-enter">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#fff5f8] via-[#fce7f3] to-[#fff5f8] min-h-[520px] flex items-center">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#f9a8d4]/30 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-10 w-64 h-64 bg-[#fbcfe8]/40 rounded-full blur-2xl" />
-        </div>
+      <section className="relative overflow-hidden min-h-[520px] flex items-center">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <Badge color="pink"> Baramati, Maharashtra</Badge>
-            <h1 className="mt-4 text-5xl sm:text-6xl font-900 text-[#1a1127] leading-[1.05]">
+            <h1 className="hero-title mt-4 text-5xl sm:text-6xl lg:text-7xl">
               {t(lang, 'tagline')}
             </h1>
-            <p className="mt-3 text-lg text-[#6b6680] font-500 max-w-md">{t(lang, 'heroSub')}</p>
+            <p className="hero-text mt-4 text-lg sm:text-xl max-w-md">{t(lang, 'heroSub')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button onClick={() => setPage('products')} size="lg">{t(lang, 'shopNow')} →</Button>
-              <Button onClick={() => setPage('franchise')} variant="outline" size="lg">{t(lang, 'franchise')}</Button>
+              <Button onClick={() => setPage('products')} size="lg" className="hero-btn hero-btn-fill">{t(lang, 'shopNow')} →</Button>
+              <Button onClick={() => setPage('franchise')} variant="outline" size="lg" className="hero-btn hero-btn-outline">{t(lang, 'franchise')}</Button>
             </div>
             <div className="mt-8 flex items-center gap-6">
               <div className="text-center">
-                <p className="text-2xl font-900 text-[#d63384]">{products.length}</p>
+                <p className="hero-stat text-3xl">{products.length}</p>
                 <p className="text-xs text-[#6b6680] font-600">{t(lang, 'products')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
-                <p className="text-2xl font-900 text-[#d63384]">14</p>
+                <p className="hero-stat text-3xl">14</p>
                 <p className="text-xs text-[#6b6680] font-600">{t(lang, 'districts')}</p>
               </div>
               <div className="w-px h-10 bg-[#f0d6e8]" />
               <div className="text-center">
-                <p className="text-2xl font-900 text-[#d63384]">2021</p>
+                <p className="hero-stat text-3xl">2021</p>
                 <p className="text-xs text-[#6b6680] font-600">{t(lang, 'est')}</p>
               </div>
             </div>
@@ -108,7 +104,10 @@ export default function Home({ lang, setPage, addToCart }) {
       {/* Reviews (from the database) */}
       {reviews.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <h2 className="text-2xl font-900 text-[#1a1127] mb-6">💬 {t(lang, 'reviews')}</h2>
+          <h2 className="flex items-center gap-3 text-2xl font-900 text-[#1a1127] mb-6">
+            <img src="/images/review-star.png" alt="" className="review-star w-9 h-9" />
+            {t(lang, 'reviews')}
+          </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {reviews.map(r => (
               <Card key={r.id} className="p-5">
