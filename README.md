@@ -104,12 +104,11 @@ kulfi-client-js/
 
 ---
 
-## 🔑 Demo Credentials
+## Owner and manager logins
 
-Development accounts created by the seed script (`SEED_PASSWORD` in `server/.env`):
-
-- **Admin Account**: Phone `9000000001`
-- **Manager Account**: Phone `9000000002`
+Put the real names and phone numbers in server/.env (ADMIN_NAME, ADMIN_PHONE, MANAGER_NAME,
+MANAGER_PHONE), then run `npm run staff` in the server folder. The accounts keep their password.
+If someone forgets a password: `npm run reset-password -- 98XXXXXXXX` gives a temporary one.
 
 ---
 

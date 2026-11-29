@@ -1,8 +1,10 @@
 import { Router } from 'express'
 import { z } from 'zod'
 import bcrypt from 'bcryptjs'
+import crypto from 'node:crypto'
 import { prisma } from '../lib/prisma.js'
 import { requireRole } from '../middleware/auth.js'
+import { checkPassword } from '../lib/passwordRules.js'
 
 const router = Router()
 
@@ -10,6 +12,7 @@ const router = Router()
 const safeFields = {
   id: true, name: true, phone: true, email: true, business: true,
   city: true, type: true, status: true, gst: true, createdAt: true,
+  resetRequestedAt: true,
 }
 
 // ADMIN + MANAGER: list distributors and retailers (role USER only).
@@ -55,6 +58,34 @@ router.patch('/:id/status', requireRole('ADMIN', 'MANAGER'), async (req, res) =>
   res.json(updated)
 })
 
+// Letters and numbers that are easy to read (no 0/O, 1/l/I)
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'
+const makeTempPassword = (length = 10) =>
+  Array.from({ length }, () => ALPHABET[crypto.randomInt(ALPHABET.length)]).join('')
+
+// ADMIN + MANAGER: make a TEMPORARY password for a user who forgot theirs.
+// The password is shown once on the screen. The user must choose their own at the next login.
+router.post('/:id/reset-password', requireRole('ADMIN', 'MANAGER'), async (req, res) => {
+  const id = Number(req.params.id)
+  if (!Number.isInteger(id)) return res.status(404).json({ error: 'User not found' })
+
+  const user = await prisma.user.findUnique({ where: { id } })
+  if (!user || user.role !== 'USER') return res.status(404).json({ error: 'User not found' })
+
+  const tempPassword = makeTempPassword()
+  const updated = await prisma.user.update({
+    where: { id },
+    data: {
+      passwordHash: await bcrypt.hash(tempPassword, 10),
+      mustChangePassword: true,
+      resetRequestedAt: null,
+    },
+    select: safeFields,
+  })
+  res.set('Cache-Control', 'no-store')
+  res.json({ user: updated, tempPassword })
+})
+
 const franchiseSchema = z.object({
   name: z.string().trim().min(2, 'Please enter the name'),
   phone: z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
@@ -68,6 +99,8 @@ router.post('/franchise', requireRole('ADMIN'), async (req, res) => {
   const parsed = franchiseSchema.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0].message })
   const d = parsed.data
+  const problem = checkPassword(d.password, { phone: d.phone })
+  if (problem) return res.status(400).json({ error: problem })
 
   const exists = await prisma.user.findUnique({ where: { phone: d.phone } })
   if (exists) return res.status(409).json({ error: 'This phone number is already registered' })

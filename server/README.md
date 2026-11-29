@@ -12,8 +12,10 @@ Check it: open http://localhost:5000/api/health  -> {"ok":true}
           open http://localhost:5000/api/products -> 8 products
 
 ## Development logins (created by the seed; password = SEED_PASSWORD from .env)
-- Admin:   9000000001
-- Manager: 9000000002
+ADMIN_NAME="", 
+ADMIN_PHONE="", 
+MANAGER_NAME="", 
+MANAGER_PHONE=""
 Change or delete these before go-live.
 
 ## Folders

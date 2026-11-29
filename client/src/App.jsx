@@ -10,7 +10,7 @@ import Home from './pages/public/Home';
 import Products from './pages/public/Products';
 import ProductDetail from './pages/public/ProductDetail';
 import Cart from './pages/public/Cart';
-import { LoginPage, RegisterPage } from './pages/public/Auth';
+import { LoginPage, RegisterPage, ForgotPasswordPage, ChangePasswordPage } from './pages/public/Auth';
 import FranchisePage from './pages/public/FranchisePage';
 import Contact from './pages/public/Contact';
 
@@ -42,7 +42,7 @@ const roleMap = { USER: 'User', MANAGER: 'Manager', ADMIN: 'Admin', FRANCHISE: '
 export default function App() {
   const [lang, setLang] = useState('en');
   const [cart, setCart] = useState([]);
-  const { user, loading, login, logout } = useAuth();
+  const { user, setUser, loading, login, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -121,6 +121,7 @@ if (viewMatch && role === 'Admin') {
         navigateTo(u.role === 'ADMIN' || u.role === 'MANAGER' ? 'admin-dashboard' : u.role === 'FRANCHISE' ? 'franchise-dashboard' : 'home');
       }} />;
       case page === 'register': return <RegisterPage lang={lang} setPage={navigateTo} />;
+      case page === 'forgot-password': return <ForgotPasswordPage lang={lang} setPage={navigateTo} />;
       case page === 'franchise': return <FranchisePage lang={lang} />;
       case page === 'contact': return <Contact lang={lang} />;
       default: return <Home lang={lang} setPage={navigateTo} addToCart={addToCart} />;
@@ -130,6 +131,23 @@ if (viewMatch && role === 'Admin') {
   const isPhase2 = PHASE2_PAGES.includes(page);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center text-[#6b6680]">Loading…</div>;
+
+  // Logged in with a temporary password: the person must choose their own password first.
+  if (user?.mustChangePassword) {
+    return (
+      <div className="isolate min-h-screen bg-[#fff3ea] flex flex-col">
+        <FloatingIcecreams />
+        <ChangePasswordPage
+          lang={lang}
+          onLogout={logout}
+          onDone={(u) => {
+            setUser(u);
+            navigateTo(u.role === 'ADMIN' || u.role === 'MANAGER' ? 'admin-dashboard' : u.role === 'FRANCHISE' ? 'franchise-dashboard' : 'home');
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="isolate min-h-screen bg-[#fff3ea] flex flex-col">

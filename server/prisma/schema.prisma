@@ -44,6 +44,8 @@ model User {
   type              AccountType?
   status            AccountStatus      @default(PENDING)
   gst               String?
+  resetRequestedAt   DateTime?
+  mustChangePassword Boolean   @default(false)
   createdAt         DateTime           @default(now())
   inquiries         Inquiry[]
   dispatches        Dispatch[]

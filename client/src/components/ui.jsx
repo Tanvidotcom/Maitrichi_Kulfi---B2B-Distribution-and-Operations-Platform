@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export function Button({ children, onClick, variant = 'primary', size = 'md', className = '', disabled = false, type = 'button' }) {
   const base = 'inline-flex items-center justify-center gap-2 font-bold rounded-xl transition-all duration-150 cursor-pointer select-none';
@@ -34,15 +34,37 @@ export function Badge({ children, color = 'pink' }) {
   return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${colors[color]}`}>{children}</span>;
 }
 
-export function Input({ label, type = 'text', value, onChange, placeholder, required, name }) {
+// Eye icons for the "show password" button
+const EyeIcon = ({ off }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    {off && <path d="M3 3l18 18" />}
+  </svg>
+);
+
+export function Input({ label, type = 'text', value, onChange, placeholder, required, name, autoComplete }) {
+  const [show, setShow] = useState(false);
+  const isPassword = type === 'password';
   return (
     <div className="flex flex-col gap-1.5">
       {label && <label className="text-sm font-600 text-[#1a1127]">{label}</label>}
-      <input
-        type={type} name={name} value={value} onChange={e => onChange(e.target.value)}
-        placeholder={placeholder} required={required}
-        className="w-full px-4 py-2.5 rounded-xl border-2 border-[#f0d6e8] bg-white text-[#1a1127] placeholder-[#c4a8ba] focus:outline-none focus:border-[#d63384] transition-colors text-sm font-medium"
-      />
+      <div className="relative">
+        <input
+          type={isPassword && show ? 'text' : type} name={name} value={value} onChange={e => onChange(e.target.value)}
+          placeholder={placeholder} required={required} autoComplete={autoComplete}
+          className={`w-full px-4 py-2.5 ${isPassword ? 'pr-12' : ''} rounded-xl border-2 border-[#f0d6e8] bg-white text-[#1a1127] placeholder-[#c4a8ba] focus:outline-none focus:border-[#d63384] transition-colors text-sm font-medium`}
+        />
+        {isPassword && (
+          <button
+            type="button" onClick={() => setShow(v => !v)}
+            aria-label={show ? 'Hide password' : 'Show password'} title={show ? 'Hide password' : 'Show password'}
+            className="absolute inset-y-0 right-0 px-3 flex items-center text-[#b08aa3] hover:text-[#d63384] cursor-pointer"
+          >
+            <EyeIcon off={show} />
+          </button>
+        )}
+      </div>
     </div>
   );
 }
