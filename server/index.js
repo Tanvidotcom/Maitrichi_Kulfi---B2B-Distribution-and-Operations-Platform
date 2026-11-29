@@ -16,12 +16,14 @@ import franchiseRoutes from './routes/franchise.js'
 import franchiseViewRoutes from './routes/franchiseView.js'
 import workerRoutes from './routes/workers.js'
 import reportRoutes from './routes/reports.js'
+import { applySecurity } from './middleware/security.js'
 
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is missing. Add it to server/.env (see example.env).')
 }
 
 const app = express()
+applySecurity(app)
 app.use(express.json())
 app.use(cookieParser())
 app.use(loadUser)

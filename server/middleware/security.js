@@ -49,7 +49,5 @@ export function applySecurity(app) {
   app.use('/api', limiter(15, 1000, 'Too many requests. Please wait a few minutes and try again.'))
   app.use('/api/auth/login', limiter(15, 10, 'Too many wrong logins. Please try again in 15 minutes.', true))
   app.use('/api/auth/register', limiter(60, 10, 'Too many sign-ups from this network. Please try again later.'))
-  app.use('/api/auth/forgot', limiter(60, 5, 'Too many reset requests. Please try again later.'))
-  app.use('/api/auth/change-password', limiter(60, 10, 'Too many attempts. Please try again later.', true))
   app.post('/api/inquiries', limiter(60, 20, 'Too many inquiries sent. Please try again later.'))
 }
