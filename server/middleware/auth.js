@@ -21,6 +21,10 @@ export async function loadUser(req, _res, next) {
 // Usage: router.post('/', requireRole('ADMIN'), handler)
 export const requireRole = (...roles) => (req, res, next) => {
   if (!req.user) return res.status(401).json({ error: 'Please log in' })
+  // Someone who logged in with a temporary password must choose their own password first.
+  if (req.user.mustChangePassword) {
+    return res.status(403).json({ error: 'Please set a new password first' })
+  }
   if (!roles.includes(req.user.role)) return res.status(403).json({ error: 'Not allowed' })
   next()
 }
