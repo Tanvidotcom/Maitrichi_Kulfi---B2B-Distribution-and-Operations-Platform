@@ -65,7 +65,7 @@ router.post('/login', async (req, res) => {
   res.cookie('token', token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER),
     maxAge: 7 * 24 * 60 * 60 * 1000,
   })
   res.json({ user: publicUser(user) })
