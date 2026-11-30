@@ -6,7 +6,7 @@ export const BUSINESS = {
   ownerName: 'Ganesh Kale',
   email: 'Ganeshkale0016@gmail.com',
   address: '4MP4+55, Katewadi, Maharashtra 4131022',
-  fssai: '',
+  fssai: '11525084000116',
   instagram:'https://www.instagram.com/maitrichikulfi?stkn=M2RwN2V0ZjJ6bjNi' ,
   facebook: '',
   hours: 'Mon–Sat, 9 AM–6 PM',
