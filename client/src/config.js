@@ -1,4 +1,4 @@
-const PHONE = '9066036399'
+const PHONE = '8668648900'
 export const WHATSAPP_NUMBER = `91${PHONE}`
 export const PHONE_DISPLAY = `+91 ${PHONE.slice(0, 5)} ${PHONE.slice(5)}`
 
