@@ -5,7 +5,7 @@ import { requireRole } from '../middleware/auth.js'
 
 const router = Router()
 
-const createSchema = z.object({
+export const createSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name'),
   phone: z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
   city: z.string().trim().min(2, 'Please enter your city'),
