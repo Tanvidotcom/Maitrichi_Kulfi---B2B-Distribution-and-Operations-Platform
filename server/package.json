@@ -11,7 +11,8 @@
     "start": "node index.js",
     "seed": "prisma db seed",
     "staff": "node scripts/set-staff.js",
-  "reset-password": "node scripts/reset-password.js"
+  "reset-password": "node scripts/reset-password.js",
+  "test": "node --test tests/*.test.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

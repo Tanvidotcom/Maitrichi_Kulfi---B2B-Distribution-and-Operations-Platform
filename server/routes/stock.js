@@ -9,7 +9,7 @@ const router = Router()
 router.use(requireRole('ADMIN', 'MANAGER'))
 
 // Same rule the screen used before: ok / low / critical.
-const statusOf = (qty, minQty) =>
+export const statusOf = (qty, minQty) =>
   qty >= minQty ? 'ok' : qty >= minQty * 0.7 ? 'low' : 'critical'
 
 const shape = (p) => {
@@ -55,7 +55,7 @@ router.get('/log', async (_req, res) => {
   )
 })
 
-const productionSchema = z.object({
+export const productionSchema = z.object({
   productId: z.number().int().positive(),
   qty: z.number().int().min(1, 'Enter a quantity of 1 or more').max(100000, 'Quantity is too large'),
   supervisor: z.string().trim().max(100).default(''),

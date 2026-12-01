@@ -3,6 +3,7 @@ import express from 'express'
 import cookieParser from 'cookie-parser'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { pathToFileURL } from 'node:url'
 import { prisma } from './lib/prisma.js'
 import { loadUser } from './middleware/auth.js'
 import authRoutes from './routes/auth.js'
@@ -22,7 +23,7 @@ if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is missing. Add it to server/.env (see example.env).')
 }
 
-const app = express()
+export const app = express()
 applySecurity(app)
 app.use(express.json())
 app.use(cookieParser())
@@ -62,5 +63,10 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong on the server' })
 })
 
-const port = process.env.PORT || 5000
-app.listen(port, () => console.log(`Server running on http://localhost:${port}`))
+const isMainModule = process.argv[1]
+  && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+
+if (isMainModule) {
+  const port = process.env.PORT || 5000
+  app.listen(port, () => console.log(`Server running on http://localhost:${port}`))
+}

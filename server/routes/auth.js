@@ -7,7 +7,7 @@ import { checkPassword } from '../lib/passwordRules.js'
 
 const router = Router()
 
-const registerSchema = z.object({
+export const registerSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your name'),
   phone: z.string().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
   email: z.union([z.literal(''), z.string().email('Enter a valid email')]).optional(),
